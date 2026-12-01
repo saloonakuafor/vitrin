@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saloon A | Kuaför, Stil & Akıllı Randevu Deneyimi</title>
+  <title>Saloon A | Kuaför ve Güzellik Salonları İçin Randevu &amp; Yönetim Yazılımı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-cream: #faf7f2;
-      --bg-card: #ffffff;
-      --bg-soft: #f2ece2;
-      --ink-dark: #161922;
-      --ink-muted: #586070;
-      --gold: #b88b3a;
-      --gold-light: #e7d5b0;
-      --gold-soft: rgba(184, 139, 58, 0.12);
-      --border: rgba(22, 25, 34, 0.09);
-      --shadow-sm: 0 8px 24px rgba(22, 25, 34, 0.05);
-      --shadow-lg: 0 24px 60px rgba(22, 25, 34, 0.11);
+      --bg-dark: #0b0e14;
+      --bg-card: #121722;
+      --bg-card-elev: #171e2d;
+      --bg-light: #f5f7fa;
+      --ink-light: #f8fafc;
+      --ink-muted: #94a3b8;
+      --ink-dark: #0f172a;
+      --ink-dark-muted: #475569;
+      --accent: #eab308;
+      --accent-bright: #facc15;
+      --accent-soft: rgba(234, 179, 8, 0.14);
+      --emerald: #10b981;
+      --border-dark: rgba(255, 255, 255, 0.09);
+      --border-light: rgba(15, 23, 42, 0.09);
       --radius-lg: 24px;
       --radius-md: 16px;
       --radius-pill: 999px;
@@ -37,16 +40,16 @@
 
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--ink-dark);
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     h1, h2, h3, .serif {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-weight: 600;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
       letter-spacing: -0.01em;
     }
 
@@ -67,9 +70,9 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 247, 242, 0.88);
+      background: rgba(11, 14, 20, 0.88);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-dark);
     }
 
     .nav-wrap {
@@ -80,58 +83,56 @@
       gap: 16px;
     }
 
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .logo-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #161922 0%, #2c3244 100%);
-      color: var(--gold-light);
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-bright) 0%, #ca8a04 100%);
+      color: var(--bg-dark);
       display: grid;
       place-items: center;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      border: 1px solid rgba(184, 139, 58, 0.35);
+      font-weight: 800;
+      font-size: 1.15rem;
     }
 
-    .logo-text {
-      display: flex;
-      flex-direction: column;
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: block;
+      line-height: 1.1;
     }
 
-    .logo-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      line-height: 1.05;
-    }
-
-    .logo-sub {
+    .brand-tag {
       font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      font-weight: 700;
+      color: var(--ink-muted);
+      display: block;
       margin-top: 2px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.92rem;
+      gap: 24px;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--ink-muted);
     }
 
     .nav-links a:hover {
-      color: var(--ink-dark);
+      color: var(--ink-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .btn {
@@ -139,100 +140,107 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
+      padding: 12px 22px;
       border-radius: var(--radius-pill);
-      font-weight: 600;
-      font-size: 0.94rem;
+      font-weight: 700;
+      font-size: 0.9rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       cursor: pointer;
       border: 1px solid transparent;
     }
 
-    .btn-primary {
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 100%);
+      color: var(--bg-dark);
+      box-shadow: 0 12px 28px rgba(234, 179, 8, 0.24);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(234, 179, 8, 0.34);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink-light);
+      border-color: var(--border-dark);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-dark {
       background: var(--ink-dark);
       color: #ffffff;
-      box-shadow: 0 10px 24px rgba(22, 25, 34, 0.16);
     }
 
-    .btn-primary:hover {
+    .btn-dark:hover {
       transform: translateY(-2px);
-      background: #222736;
-      box-shadow: 0 14px 30px rgba(22, 25, 34, 0.22);
+      background: #1e293b;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #c79a46 0%, #a87b2b 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 24px rgba(184, 139, 58, 0.28);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(184, 139, 58, 0.36);
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.75);
-      color: var(--ink-dark);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      background: #ffffff;
-      border-color: rgba(22, 25, 34, 0.22);
-    }
-
-    /* Hero Alanı */
+    /* Hero */
     .hero {
-      padding: 68px 0 76px;
+      padding: 76px 0 84px;
       position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 780px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.14), transparent 70%);
+      pointer-events: none;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 44px;
       align-items: center;
+      position: relative;
     }
 
-    .badge {
+    .pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 7px 14px;
       border-radius: var(--radius-pill);
-      background: var(--gold-soft);
-      border: 1px solid rgba(184, 139, 58, 0.28);
-      color: #8c641d;
-      font-size: 0.8rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      color: #fde047;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       margin-bottom: 20px;
     }
 
-    .dot {
+    .pulse {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #16a34a;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
     }
 
     .hero h1 {
-      font-size: clamp(2.6rem, 5vw, 4.15rem);
-      line-height: 1.05;
-      color: var(--ink-dark);
+      font-size: clamp(2.9rem, 5.5vw, 4.5rem);
+      line-height: 1.03;
       margin-bottom: 20px;
     }
 
     .hero h1 em {
       font-style: italic;
-      color: var(--gold);
-      font-weight: 500;
+      color: var(--accent-bright);
     }
 
     .hero p {
-      font-size: 1.04rem;
+      font-size: 1.03rem;
       color: var(--ink-muted);
       max-width: 560px;
       margin-bottom: 30px;
@@ -245,279 +253,392 @@
       margin-bottom: 36px;
     }
 
-    .hero-stats {
+    .hero-metrics {
       display: flex;
       flex-wrap: wrap;
       gap: 32px;
       padding-top: 24px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-dark);
     }
 
-    .stat-item strong {
+    .metric strong {
       display: block;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.9rem;
-      line-height: 1.1;
-      color: var(--ink-dark);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--ink-light);
     }
 
-    .stat-item span {
-      font-size: 0.84rem;
+    .metric span {
+      font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
-    /* Sistem Tanıtım Kartı (Sağ Sütun) */
-    .preview-card {
-      background: var(--ink-dark);
-      color: #ffffff;
+    /* Sistem Vitrin Paneli */
+    .sys-window {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(231, 213, 176, 0.16);
+      padding: 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
     }
 
-    .preview-card::before {
-      content: "";
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(184, 139, 58, 0.35), transparent 70%);
-      pointer-events: none;
-    }
-
-    .preview-top {
+    .sys-topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
-      position: relative;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-dark);
     }
 
-    .preview-domain {
-      font-size: 0.82rem;
-      color: var(--gold-light);
-      background: rgba(255, 255, 255, 0.07);
-      padding: 6px 12px;
+    .sys-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .sys-dots i {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .sys-url {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border-dark);
     }
 
-    .preview-pill {
-      font-size: 0.75rem;
-      color: #86efac;
-      font-weight: 600;
-    }
-
-    .preview-title {
+    .sys-title {
       font-size: 1.85rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-      line-height: 1.15;
+      margin-bottom: 6px;
     }
 
-    .preview-desc {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.72);
-      margin-bottom: 22px;
+    .sys-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
     }
 
-    .feature-mini-list {
+    .sys-items {
       display: grid;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .feature-mini {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .sys-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
       border-radius: var(--radius-md);
       padding: 14px 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
     }
 
-    .mini-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: rgba(184, 139, 58, 0.2);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .feature-mini strong {
+    .sys-item strong {
       display: block;
       font-size: 0.92rem;
-      color: #ffffff;
-      margin-bottom: 2px;
+      color: var(--ink-light);
+      margin-bottom: 3px;
     }
 
-    .feature-mini span {
+    .sys-item span {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .preview-footer-btn {
-      width: 100%;
+      color: var(--ink-muted);
     }
 
     /* Bölümler */
-    section.band {
-      padding: 80px 0;
+    section.light-band {
+      background: var(--bg-light);
+      color: var(--ink-dark);
+      padding: 86px 0;
     }
 
-    section.band-soft {
-      background: var(--bg-soft);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    section.dark-band {
+      padding: 86px 0;
     }
 
-    .section-head {
+    .sec-head {
       max-width: 640px;
-      margin-bottom: 46px;
+      margin-bottom: 48px;
     }
 
-    .section-tag {
+    .sec-tag {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--gold);
+      color: #ca8a04;
       margin-bottom: 10px;
     }
 
-    .section-head h2 {
-      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
-      line-height: 1.1;
+    .sec-head h2 {
+      font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+      line-height: 1.06;
       margin-bottom: 12px;
     }
 
-    .section-head p {
-      color: var(--ink-muted);
-      font-size: 1rem;
+    .light-band .sec-head p {
+      color: var(--ink-dark-muted);
     }
 
-    .cards-3 {
+    .dark-band .sec-head p {
+      color: var(--ink-muted);
+    }
+
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+    .feat-card-light {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       padding: 28px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover {
+    .feat-card-light:hover {
       transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
     }
 
-    .card-num {
+    .num-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--gold-soft);
-      color: var(--gold);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(234, 179, 8, 0.15);
+      color: #a16207;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .feat-card-light h3 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      color: var(--ink-dark);
+    }
+
+    .feat-card-light p {
+      font-size: 0.94rem;
+      color: var(--ink-dark-muted);
+    }
+
+    /* Paketler / Fiyatlandırma */
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      background: var(--bg-card-elev);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 20px 50px rgba(234, 179, 8, 0.12);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: var(--accent-bright);
+      color: var(--bg-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .pkg-name {
+      font-size: 0.85rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-bright);
+      margin-bottom: 8px;
+    }
+
+    .pkg-title {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .pkg-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ink-light);
+      margin-bottom: 6px;
+    }
+
+    .pkg-price span {
       font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .pkg-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
       margin-bottom: 18px;
     }
 
-    .card h3 {
-      font-size: 1.65rem;
+    .pkg-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .pkg-list li::before {
+      content: "✓ ";
+      color: var(--accent-bright);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    /* İletişim Alanı */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .contact-info-box h3 {
+      font-size: 2rem;
       margin-bottom: 10px;
       color: var(--ink-dark);
     }
 
-    .card p {
-      color: var(--ink-muted);
-      font-size: 0.94rem;
+    .contact-info-box > p {
+      color: var(--ink-dark-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
     }
 
-    /* Sistem Nasıl Çalışır Adımları */
-    .steps-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .step-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+    .info-row {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 24px;
-      position: relative;
+      padding: 16px 18px;
+      margin-bottom: 14px;
     }
 
-    .step-index {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2.2rem;
+    .info-row strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .info-row a, .info-row span {
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 12px;
+      color: var(--ink-dark);
     }
 
-    .step-box h3 {
-      font-size: 1.45rem;
-      margin-bottom: 8px;
-    }
-
-    .step-box p {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-
-    /* Alt Çağrı Alanı */
-    .cta-banner {
-      background: linear-gradient(135deg, #161922 0%, #252b3b 100%);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 48px 40px;
+    .quick-contact-btns {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: var(--shadow-lg);
+      gap: 12px;
+      margin-top: 20px;
     }
 
-    .cta-banner h2 {
-      font-size: clamp(2rem, 3.6vw, 2.85rem);
-      color: #ffffff;
-      line-height: 1.12;
-      margin-bottom: 8px;
+    .form-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
     }
 
-    .cta-banner p {
-      color: rgba(255, 255, 255, 0.76);
-      max-width: 540px;
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink-dark);
+      background: #f8fafc;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: #ca8a04;
+      background: #ffffff;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
     }
 
     footer {
-      padding: 36px 0;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-dark);
+      padding: 34px 0;
       color: var(--ink-muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .footer-wrap {
@@ -529,26 +650,21 @@
     }
 
     @media (max-width: 960px) {
-      .hero-grid {
+      .hero-grid, .grid-3, .contact-grid {
         grid-template-columns: 1fr;
-      }
-      .cards-3 {
-        grid-template-columns: 1fr;
-      }
-      .steps-4 {
-        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .nav-links {
         display: none;
       }
-      .steps-4 {
+      .form-grid {
         grid-template-columns: 1fr;
       }
-      .cta-banner {
-        padding: 34px 24px;
+      .btn {
+        padding: 11px 18px;
+        font-size: 0.86rem;
       }
     }
   </style>
@@ -557,23 +673,24 @@
 
   <header>
     <div class="container nav-wrap">
-      <a href="#" class="logo">
-        <div class="logo-mark">S</div>
-        <div class="logo-text">
-          <span class="logo-title">Saloon A</span>
-          <span class="logo-sub">Stil &amp; Akıllı Randevu</span>
+      <a href="#" class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <span class="brand-name">Saloon A</span>
+          <span class="brand-tag">Salon Randevu &amp; Yönetim Yazılımı</span>
         </div>
       </a>
 
       <nav class="nav-links">
-        <a href="#sistem">Sistemimiz</a>
-        <a href="#hizmetler">Hizmetler</a>
-        <a href="#nasil-calisir">Nasıl İşler?</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#paketler">Paketler</a>
+        <a href="#iletisim">İletişim</a>
       </nav>
 
-      <a href="https://randevu.saloona.com.tr" class="btn btn-primary">
-        Randevu Sistemine Git
-      </a>
+      <div class="nav-actions">
+        <a href="https://randevu.saloona.com.tr" class="btn btn-ghost">Sistemi Aç</a>
+        <a href="#iletisim" class="btn btn-accent">Teklif Al</a>
+      </div>
     </div>
   </header>
 
@@ -581,219 +698,261 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="badge">
-            <span class="dot"></span>
-            <span>Canlı Online Randevu &amp; Yönetim Altyapısı Aktif</span>
+          <div class="pill-badge">
+            <span class="pulse"></span>
+            <span>Kuaför ve Güzellik Salonları İçin Akıllı Dijital Çözüm</span>
           </div>
-          <h1>Zarif Dokunuşlar, <em>Kusursuz</em> Randevu Düzeni.</h1>
+          <h1>Salon Randevularını Tek Ekranda <em>Yönetin</em>, Zaman Kazanın.</h1>
           <p>
-            Saloon A için özel olarak kurguladığımız yeni dijital sistem sayesinde müşterilerimiz
-            müsait saatleri zahmetsizce görüntüler, ekibimiz ve yönetimimiz ise tüm randevu akışını
-            tek bir düzenli panelden güvenle takip eder.
+            Saloon A, kuaför salonları ve güzellik merkezleri için geliştirilmiş modern bir randevu
+            ve operasyon yazılımıdır. Telefon trafiğini azaltır, gün içi planlamayı düzene sokar
+            ve ekibinizin işini kolaylaştırır.
           </p>
 
           <div class="hero-actions">
-            <a href="https://randevu.saloona.com.tr" class="btn btn-gold">
-              Hemen Randevu Al
-            </a>
-            <a href="#sistem" class="btn btn-outline">
-              Sistemi Keşfet
-            </a>
+            <a href="#paketler" class="btn btn-accent">Paketleri İncele</a>
+            <a href="https://randevu.saloona.com.tr" class="btn btn-ghost">Canlı Sistemi Gör</a>
           </div>
 
-          <div class="hero-stats">
-            <div class="stat-item">
-              <strong>7/24</strong>
-              <span>Kesintisiz Online Erişim</span>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>Web &amp; Mobil</strong>
+              <span>Kurulum Gerektirmeden Erişim</span>
             </div>
-            <div class="stat-item">
-              <strong>SSL &amp; Güvenli</strong>
-              <span>Şifreli Bağlantı Altyapısı</span>
+            <div class="metric">
+              <strong>Yetki Kontrolü</strong>
+              <span>Yönetici ve Personel Paneli</span>
             </div>
-            <div class="stat-item">
-              <strong>Tek Panel</strong>
-              <span>Hızlı Takip ve Planlama</span>
+            <div class="metric">
+              <strong>Raporlama</strong>
+              <span>Hizmet ve İşlem İstatistikleri</span>
             </div>
           </div>
         </div>
 
-        <aside class="preview-card" aria-label="Kurulan sistem özeti">
-          <div class="preview-top">
-            <span class="preview-domain">randevu.saloona.com.tr</span>
-            <span class="preview-pill">● Aktif</span>
+        <aside class="sys-window" aria-label="Yazılım özet ekranı">
+          <div class="sys-topbar">
+            <div class="sys-dots"><i></i><i></i><i></i></div>
+            <span class="sys-url">randevu.saloona.com.tr</span>
           </div>
-          <h2 class="preview-title">Modern Salon Yönetimi</h2>
-          <p class="preview-desc">
-            Telefon trafiğini azaltan, saat çakışmalarını önleyen ve tüm süreci şeffaf biçimde
-            bir araya getiren yeni nesil randevu deneyimi.
+
+          <h2 class="sys-title">Salon Operasyonu Tek Yerde</h2>
+          <p class="sys-sub">
+            Günlük randevu takibinden hizmet istatistiklerine kadar salonun tüm akışını düzenli
+            tutmak için tasarlandı.
           </p>
 
-          <div class="feature-mini-list">
-            <div class="feature-mini">
-              <div class="mini-icon">01</div>
-              <div>
-                <strong>Anlık Müsaitlik &amp; Hızlı Kayıt</strong>
-                <span>Müşteriler diledikleri zaman saniyeler içinde randevu talebi oluşturabilir.</span>
-              </div>
+          <div class="sys-items">
+            <div class="sys-item">
+              <strong>Hızlı Randevu Planlama</strong>
+              <span>Randevuları kolayca kaydedin, saat akışını görün ve yoğunluğu yönetin.</span>
             </div>
-            <div class="feature-mini">
-              <div class="mini-icon">02</div>
-              <div>
-                <strong>Yetkili ve Ekip Uyumlu Yapı</strong>
-                <span>Yönetim ve salon ekibi için düzenli, net ve kontrollü çalışma akışı.</span>
-              </div>
+            <div class="sys-item">
+              <strong>Rol Bazlı Ekip Erişimi</strong>
+              <span>Yönetici ve personel görünümlerini net ve güvenli biçimde ayırın.</span>
             </div>
-            <div class="feature-mini">
-              <div class="mini-icon">03</div>
-              <div>
-                <strong>Vitrin &amp; Sistem Entegrasyonu</strong>
-                <span>Tanıtım sayfamız olan saloona.com.tr ile randevu altyapımız tam uyumlu çalışır.</span>
-              </div>
+            <div class="sys-item">
+              <strong>Hizmet Performans Takibi</strong>
+              <span>Hangi hizmetin nasıl ilerlediğini verilerle takip edin.</span>
             </div>
           </div>
 
-          <a href="https://randevu.saloona.com.tr" class="btn btn-gold preview-footer-btn">
-            Randevu Ekranını Aç →
+          <a href="#iletisim" class="btn btn-accent" style="width: 100%;">
+            Hemen Bilgi ve Demo İste →
           </a>
         </aside>
       </div>
     </section>
 
-    <section id="sistem" class="band band-soft">
+    <section id="ozellikler" class="light-band">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Sistem Tanıtımı</span>
-          <h2>Neden Yeni Sistemimiz?</h2>
+        <div class="sec-head">
+          <span class="sec-tag">Yazılım Özellikleri</span>
+          <h2>Salonların Günlük İhtiyaçlarına Göre Hazırlandı</h2>
           <p>
-            Hem salon misafirlerimizin konforu hem de günlük operasyonun akıcılığı düşünülerek
-            tasarlandı.
+            Karmaşık kurulumlar olmadan doğrudan salonun günlük işleyişini hızlandıran pratik ve
+            güvenli altyapı.
           </p>
         </div>
 
-        <div class="cards-3">
-          <article class="card">
-            <div class="card-num">01</div>
-            <h3>Zahmetsiz Randevu</h3>
+        <div class="grid-3">
+          <article class="feat-card-light">
+            <div class="num-badge">01</div>
+            <h3>Düzenli Randevu Akışı</h3>
             <p>
-              Mesai saatine bağlı kalmadan, sıra beklemeden ve karışıklık yaşamadan hızlıca randevu
-              planlama imkânı sunar.
+              Defter ve dağınık mesaj karmaşasına son vererek gün içindeki tüm randevuları tek
+              ekranda takip edin.
             </p>
           </article>
 
-          <article class="card">
-            <div class="card-num">02</div>
-            <h3>Düzenli Gün Akışı</h3>
+          <article class="feat-card-light">
+            <div class="num-badge">02</div>
+            <h3>Yönetim &amp; Ekip Uyumu</h3>
             <p>
-              Günlük programın tek yerde toplanması sayesinde ekip içi koordinasyon güçlenir ve
-              yoğun saatler daha verimli yönetilir.
+              Salon sahibi ve personel için rol bazlı giriş yapısıyla kontrollü ve düzenli çalışma
+              ortamı oluşturun.
             </p>
           </article>
 
-          <article class="card">
-            <div class="card-num">03</div>
-            <h3>Güvenli ve Hızlı Altyapı</h3>
+          <article class="feat-card-light">
+            <div class="num-badge">03</div>
+            <h3>Hizmet İstatistikleri</h3>
             <p>
-              Özel alan adı ve HTTPS korumasıyla çalışan sistem, masaüstü ve mobil cihazlarda
-              akıcı bir deneyim sağlar.
+              Hizmet yoğunluğunu ve operasyonel hareketliliği raporlarla izleyerek salonunuzu
+              daha verimli yönetin.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="hizmetler" class="band">
+    <section id="paketler" class="dark-band">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Salon Hizmetleri</span>
-          <h2>Size Özel Uygulamalar</h2>
+        <div class="sec-head">
+          <span class="sec-tag">Abonelik Paketleri</span>
+          <h2>Salonunuza Uygun Paketi Seçin</h2>
           <p>
-            Her detayı özenle planlanan uygulamalarımızda sağlığı, estetiği ve kişisel tarzınızı ön
-            planda tutuyoruz.
+            İster tek şubeli bir salon olun ister büyüyen bir ekip; ihtiyacınıza uygun aylık
+            abonelik yapısıyla hemen başlayın.
           </p>
         </div>
 
-        <div class="cards-3">
-          <article class="card">
-            <div class="card-num">A</div>
-            <h3>Saç Kesim &amp; Stil</h3>
-            <p>
-              Yüz hatlarınıza, saç dokunuza ve günlük yaşam temponuza uygun modern kesim ve fön
-              tasarımları.
-            </p>
+        <div class="grid-3">
+          <article class="pricing-card">
+            <div>
+              <div class="pkg-name">Başlangıç</div>
+              <h3 class="pkg-title">Tek Salon</h3>
+              <div class="pkg-price">Aylık Plan <span>/ esnek başlangıç</span></div>
+              <p class="pkg-desc">Dijital randevu düzenine hızlı geçiş yapmak isteyen salonlar için.</p>
+              <ul class="pkg-list">
+                <li>Web tabanlı randevu yönetimi</li>
+                <li>Yönetici ve personel giriş paneli</li>
+                <li>Temel hizmet ve işlem takibi</li>
+                <li>Mobil uyumlu kullanım</li>
+              </ul>
+            </div>
+            <a href="#iletisim" onclick="selectPackage('Başlangıç - Tek Salon')" class="btn btn-ghost" style="width: 100%;">
+              Başlangıç Paketini Sor
+            </a>
           </article>
 
-          <article class="card">
-            <div class="card-num">B</div>
-            <h3>Renklendirme &amp; Bakım</h3>
-            <p>
-              Parlaklık ve yumuşaklık kazandıran boya, ışıltı, keratin ve derinlemesine saç bakım
-              uygulamaları.
-            </p>
+          <article class="pricing-card featured">
+            <span class="popular-tag">En Çok Tercih Edilen</span>
+            <div>
+              <div class="pkg-name">Profesyonel</div>
+              <h3 class="pkg-title">Büyüyen Salon</h3>
+              <div class="pkg-price">Aylık Plan <span>/ tam kapsam</span></div>
+              <p class="pkg-desc">Günlük yoğunluğu yüksek, raporlama ve bildirim isteyen işletmeler için.</p>
+              <ul class="pkg-list">
+                <li>Tüm Başlangıç özellikleri</li>
+                <li>Detaylı hizmet istatistikleri</li>
+                <li>Özel alan adı bağlantısı desteği</li>
+                <li>Bildirim ve otomasyon eklenti uyumu</li>
+              </ul>
+            </div>
+            <a href="#iletisim" onclick="selectPackage('Profesyonel - Büyüyen Salon')" class="btn btn-accent" style="width: 100%;">
+              Profesyonel Paketi Seç
+            </a>
           </article>
 
-          <article class="card">
-            <div class="card-num">C</div>
-            <h3>Özel Gün Hazırlığı</h3>
-            <p>
-              Davet, çekim ve özel anlarınız için kalıcı, zarif ve size özel şekillendirme
-              çalışmaları.
-            </p>
+          <article class="pricing-card">
+            <div>
+              <div class="pkg-name">Kurumsal</div>
+              <h3 class="pkg-title">Özel Kurulum</h3>
+              <div class="pkg-price">Özel Teklif <span>/ ölçeklenebilir</span></div>
+              <p class="pkg-desc">Çoklu şube veya özel iş akışı talepleri olan markalar için.</p>
+              <ul class="pkg-list">
+                <li>Özelleştirilmiş yapı ve kurulum</li>
+                <li>Öncelikli teknik destek</li>
+                <li>Ekip adaptasyon ve yönlendirme</li>
+                <li>İhtiyaca göre genişletilebilir modüller</li>
+              </ul>
+            </div>
+            <a href="#iletisim" onclick="selectPackage('Kurumsal - Özel Kurulum')" class="btn btn-ghost" style="width: 100%;">
+              Özel Teklif İste
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="nasil-calisir" class="band band-soft">
+    <section id="iletisim" class="light-band">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Adım Adım Kullanım</span>
-          <h2>Sistem Nasıl Çalışır?</h2>
+        <div class="sec-head">
+          <span class="sec-tag">İletişim &amp; Başvuru</span>
+          <h2>Bizimle Hemen İletişime Geçin</h2>
           <p>
-            Dört basit adımda randevunuzu oluşturabilir veya salon sistemine geçiş yapabilirsiniz.
+            Paket detayları, fiyatlandırma veya canlı sistem hakkında bilgi almak için formu
+            doldurabilir ya da doğrudan telefon/WhatsApp üzerinden ulaşabilirsiniz.
           </p>
         </div>
 
-        <div class="steps-4">
-          <div class="step-box">
-            <div class="step-index">01</div>
-            <h3>Sisteme Girin</h3>
-            <p>Vitrin sayfamızdaki randevu butonlarıyla doğrudan randevu ekranına ulaşın.</p>
-          </div>
-
-          <div class="step-box">
-            <div class="step-index">02</div>
-            <h3>Hizmet ve Zaman Seçin</h3>
-            <p>İhtiyacınız olan hizmeti ve size en uygun günü/saati belirleyin.</p>
-          </div>
-
-          <div class="step-box">
-            <div class="step-index">03</div>
-            <h3>Kaydınızı Tamamlayın</h3>
-            <p>Bilgilerinizi girerek randevunuzu sistem üzerinden hızlıca kaydedin.</p>
-          </div>
-
-          <div class="step-box">
-            <div class="step-index">04</div>
-            <h3>Keyfini Çıkarın</h3>
-            <p>Planlanan saatte salonumuzda sizi bekleyen özenli hizmetle buluşun.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="container">
-        <div class="cta-banner">
-          <div>
-            <h2>Yeni Randevu Sistemimizi Deneyin</h2>
+        <div class="contact-grid">
+          <div class="contact-info-box">
+            <h3>Doğrudan İletişim</h3>
             <p>
-              Tüm randevu işlemleriniz ve salon akışımız <strong>randevu.saloona.com.tr</strong>
-              üzerinden yayında.
+              Salonunuza en uygun çözümü birlikte planlamak için doğrudan arayabilir veya WhatsApp
+              üzerinden mesaj gönderebilirsiniz.
             </p>
+
+            <div class="info-row">
+              <strong>Telefon &amp; WhatsApp</strong>
+              <a href="tel:+905422723695">0542 272 36 95</a>
+            </div>
+
+            <div class="info-row">
+              <strong>Canlı Sistem Adresi</strong>
+              <a href="https://randevu.saloona.com.tr">randevu.saloona.com.tr</a>
+            </div>
+
+            <div class="quick-contact-btns">
+              <a href="https://wa.me/905422723695?text=Merhaba%2C%20Saloon%20A%20randevu%20ve%20y%C3%B6netim%20yaz%C4%B1l%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                WhatsApp'tan Yaz
+              </a>
+              <a href="tel:+905422723695" class="btn btn-accent">
+                Hemen Ara
+              </a>
+            </div>
           </div>
-          <a href="https://randevu.saloona.com.tr" class="btn btn-gold">
-            randevu.saloona.com.tr'ye Git
-          </a>
+
+          <form id="contactForm" class="form-box">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">Adınız Soyadınız *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Örn. Ahmet Yılmaz" required />
+              </div>
+
+              <div class="field">
+                <label for="phone">Telefon Numaranız *</label>
+                <input type="tel" id="phone" name="phone" placeholder="05xx xxx xx xx" required />
+              </div>
+
+              <div class="field">
+                <label for="salonName">Salon / İşletme Adı</label>
+                <input type="text" id="salonName" name="salonName" placeholder="Örn. Studio Stil" />
+              </div>
+
+              <div class="field">
+                <label for="packageSelect">İlgilendiğiniz Paket</label>
+                <select id="packageSelect" name="packageSelect">
+                  <option value="Başlangıç - Tek Salon">Başlangıç - Tek Salon</option>
+                  <option value="Profesyonel - Büyüyen Salon" selected>Profesyonel - Büyüyen Salon</option>
+                  <option value="Kurumsal - Özel Kurulum">Kurumsal - Özel Kurulum</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="message">Notunuz / Mesajınız</label>
+                <textarea id="message" name="message" rows="4" placeholder="Salonunuzdaki personel sayısı, beklentileriniz veya sormak istedikleriniz..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width: 100%;">
+              WhatsApp ile Talep Gönder (0542 272 36 95)
+            </button>
+
+            <div id="formStatus" class="form-status"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -801,10 +960,44 @@
 
   <footer>
     <div class="container footer-wrap">
-      <div><strong>Saloon A</strong> — Vitrin &amp; Online Randevu Sistemi</div>
-      <div>© 2026 Saloon A · Tüm hakları saklıdır.</div>
+      <div><strong>Saloon A</strong> — Kuaför &amp; Güzellik Salonları Randevu ve Yönetim Yazılımı</div>
+      <div>Tel / WhatsApp: <a href="tel:+905422723695">0542 272 36 95</a> · © 2026 Saloon A</div>
     </div>
   </footer>
+
+  <script>
+    function selectPackage(pkgName) {
+      var select = document.getElementById("packageSelect");
+      if (select) {
+        select.value = pkgName;
+      }
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var fullName = document.getElementById("fullName").value.trim();
+      var phone = document.getElementById("phone").value.trim();
+      var salonName = document.getElementById("salonName").value.trim();
+      var pkg = document.getElementById("packageSelect").value;
+      var msg = document.getElementById("message").value.trim();
+
+      var text = "Merhaba, Saloon A yazılımı için bilgi almak istiyorum.%0A" +
+        "Ad Soyad: " + encodeURIComponent(fullName) + "%0A" +
+        "Telefon: " + encodeURIComponent(phone) + "%0A" +
+        (salonName ? "Salon Adı: " + encodeURIComponent(salonName) + "%0A" : "") +
+        "Paket: " + encodeURIComponent(pkg) +
+        (msg ? "%0ANot: " + encodeURIComponent(msg) : "");
+
+      var waUrl = "https://wa.me/905422723695?text=" + text;
+
+      var statusBox = document.getElementById("formStatus");
+      statusBox.style.display = "block";
+      statusBox.innerHTML = 'Mesajınız hazırlandı! WhatsApp açılmazsa <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:800;">buraya tıklayarak</a> doğrudan 0542 272 36 95 numarasına gönderebilirsiniz.';
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
 
 </body>
 </html>
