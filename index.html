@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saloon A | Kuaför, Stil & Akıllı Randevu Deneyimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-soft: #f2ece2;
+      --ink-dark: #161922;
+      --ink-muted: #586070;
+      --gold: #b88b3a;
+      --gold-light: #e7d5b0;
+      --gold-soft: rgba(184, 139, 58, 0.12);
+      --border: rgba(22, 25, 34, 0.09);
+      --shadow-sm: 0 8px 24px rgba(22, 25, 34, 0.05);
+      --shadow-lg: 0 24px 60px rgba(22, 25, 34, 0.11);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Üst Menü */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #161922 0%, #2c3244 100%);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      border: 1px solid rgba(184, 139, 58, 0.35);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .logo-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--ink-dark);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(22, 25, 34, 0.16);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #222736;
+      box-shadow: 0 14px 30px rgba(22, 25, 34, 0.22);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c79a46 0%, #a87b2b 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(184, 139, 58, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(184, 139, 58, 0.36);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--ink-dark);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #ffffff;
+      border-color: rgba(22, 25, 34, 0.22);
+    }
+
+    /* Hero Alanı */
+    .hero {
+      padding: 68px 0 76px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 139, 58, 0.28);
+      color: #8c641d;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.15rem);
+      line-height: 1.05;
+      color: var(--ink-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      color: var(--ink-dark);
+    }
+
+    .stat-item span {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sistem Tanıtım Kartı (Sağ Sütun) */
+    .preview-card {
+      background: var(--ink-dark);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(231, 213, 176, 0.16);
+    }
+
+    .preview-card::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 139, 58, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .preview-domain {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .preview-pill {
+      font-size: 0.75rem;
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    .preview-title {
+      font-size: 1.85rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .preview-desc {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 22px;
+    }
+
+    .feature-mini-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .feature-mini {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .mini-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(184, 139, 58, 0.2);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .feature-mini strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .feature-mini span {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .preview-footer-btn {
+      width: 100%;
+    }
+
+    /* Bölümler */
+    section.band {
+      padding: 80px 0;
+    }
+
+    section.band-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 46px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      color: var(--ink-dark);
+    }
+
+    .card p {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Sistem Nasıl Çalışır Adımları */
+    .steps-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      position: relative;
+    }
+
+    .step-index {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .step-box h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .step-box p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Alt Çağrı Alanı */
+    .cta-banner {
+      background: linear-gradient(135deg, #161922 0%, #252b3b 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      color: #ffffff;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.76);
+      max-width: 540px;
+    }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+      .steps-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .steps-4 {
+        grid-template-columns: 1fr;
+      }
+      .cta-banner {
+        padding: 34px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">
+        <div class="logo-mark">S</div>
+        <div class="logo-text">
+          <span class="logo-title">Saloon A</span>
+          <span class="logo-sub">Stil &amp; Akıllı Randevu</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#sistem">Sistemimiz</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#nasil-calisir">Nasıl İşler?</a>
+      </nav>
+
+      <a href="https://randevu.saloona.com.tr" class="btn btn-primary">
+        Randevu Sistemine Git
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="dot"></span>
+            <span>Canlı Online Randevu &amp; Yönetim Altyapısı Aktif</span>
+          </div>
+          <h1>Zarif Dokunuşlar, <em>Kusursuz</em> Randevu Düzeni.</h1>
+          <p>
+            Saloon A için özel olarak kurguladığımız yeni dijital sistem sayesinde müşterilerimiz
+            müsait saatleri zahmetsizce görüntüler, ekibimiz ve yönetimimiz ise tüm randevu akışını
+            tek bir düzenli panelden güvenle takip eder.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://randevu.saloona.com.tr" class="btn btn-gold">
+              Hemen Randevu Al
+            </a>
+            <a href="#sistem" class="btn btn-outline">
+              Sistemi Keşfet
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>7/24</strong>
+              <span>Kesintisiz Online Erişim</span>
+            </div>
+            <div class="stat-item">
+              <strong>SSL &amp; Güvenli</strong>
+              <span>Şifreli Bağlantı Altyapısı</span>
+            </div>
+            <div class="stat-item">
+              <strong>Tek Panel</strong>
+              <span>Hızlı Takip ve Planlama</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview-card" aria-label="Kurulan sistem özeti">
+          <div class="preview-top">
+            <span class="preview-domain">randevu.saloona.com.tr</span>
+            <span class="preview-pill">● Aktif</span>
+          </div>
+          <h2 class="preview-title">Modern Salon Yönetimi</h2>
+          <p class="preview-desc">
+            Telefon trafiğini azaltan, saat çakışmalarını önleyen ve tüm süreci şeffaf biçimde
+            bir araya getiren yeni nesil randevu deneyimi.
+          </p>
+
+          <div class="feature-mini-list">
+            <div class="feature-mini">
+              <div class="mini-icon">01</div>
+              <div>
+                <strong>Anlık Müsaitlik &amp; Hızlı Kayıt</strong>
+                <span>Müşteriler diledikleri zaman saniyeler içinde randevu talebi oluşturabilir.</span>
+              </div>
+            </div>
+            <div class="feature-mini">
+              <div class="mini-icon">02</div>
+              <div>
+                <strong>Yetkili ve Ekip Uyumlu Yapı</strong>
+                <span>Yönetim ve salon ekibi için düzenli, net ve kontrollü çalışma akışı.</span>
+              </div>
+            </div>
+            <div class="feature-mini">
+              <div class="mini-icon">03</div>
+              <div>
+                <strong>Vitrin &amp; Sistem Entegrasyonu</strong>
+                <span>Tanıtım sayfamız olan saloona.com.tr ile randevu altyapımız tam uyumlu çalışır.</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://randevu.saloona.com.tr" class="btn btn-gold preview-footer-btn">
+            Randevu Ekranını Aç →
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sistem" class="band band-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Sistem Tanıtımı</span>
+          <h2>Neden Yeni Sistemimiz?</h2>
+          <p>
+            Hem salon misafirlerimizin konforu hem de günlük operasyonun akıcılığı düşünülerek
+            tasarlandı.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-num">01</div>
+            <h3>Zahmetsiz Randevu</h3>
+            <p>
+              Mesai saatine bağlı kalmadan, sıra beklemeden ve karışıklık yaşamadan hızlıca randevu
+              planlama imkânı sunar.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">02</div>
+            <h3>Düzenli Gün Akışı</h3>
+            <p>
+              Günlük programın tek yerde toplanması sayesinde ekip içi koordinasyon güçlenir ve
+              yoğun saatler daha verimli yönetilir.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">03</div>
+            <h3>Güvenli ve Hızlı Altyapı</h3>
+            <p>
+              Özel alan adı ve HTTPS korumasıyla çalışan sistem, masaüstü ve mobil cihazlarda
+              akıcı bir deneyim sağlar.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetler" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Salon Hizmetleri</span>
+          <h2>Size Özel Uygulamalar</h2>
+          <p>
+            Her detayı özenle planlanan uygulamalarımızda sağlığı, estetiği ve kişisel tarzınızı ön
+            planda tutuyoruz.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-num">A</div>
+            <h3>Saç Kesim &amp; Stil</h3>
+            <p>
+              Yüz hatlarınıza, saç dokunuza ve günlük yaşam temponuza uygun modern kesim ve fön
+              tasarımları.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">B</div>
+            <h3>Renklendirme &amp; Bakım</h3>
+            <p>
+              Parlaklık ve yumuşaklık kazandıran boya, ışıltı, keratin ve derinlemesine saç bakım
+              uygulamaları.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">C</div>
+            <h3>Özel Gün Hazırlığı</h3>
+            <p>
+              Davet, çekim ve özel anlarınız için kalıcı, zarif ve size özel şekillendirme
+              çalışmaları.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nasil-calisir" class="band band-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Adım Adım Kullanım</span>
+          <h2>Sistem Nasıl Çalışır?</h2>
+          <p>
+            Dört basit adımda randevunuzu oluşturabilir veya salon sistemine geçiş yapabilirsiniz.
+          </p>
+        </div>
+
+        <div class="steps-4">
+          <div class="step-box">
+            <div class="step-index">01</div>
+            <h3>Sisteme Girin</h3>
+            <p>Vitrin sayfamızdaki randevu butonlarıyla doğrudan randevu ekranına ulaşın.</p>
+          </div>
+
+          <div class="step-box">
+            <div class="step-index">02</div>
+            <h3>Hizmet ve Zaman Seçin</h3>
+            <p>İhtiyacınız olan hizmeti ve size en uygun günü/saati belirleyin.</p>
+          </div>
+
+          <div class="step-box">
+            <div class="step-index">03</div>
+            <h3>Kaydınızı Tamamlayın</h3>
+            <p>Bilgilerinizi girerek randevunuzu sistem üzerinden hızlıca kaydedin.</p>
+          </div>
+
+          <div class="step-box">
+            <div class="step-index">04</div>
+            <h3>Keyfini Çıkarın</h3>
+            <p>Planlanan saatte salonumuzda sizi bekleyen özenli hizmetle buluşun.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Yeni Randevu Sistemimizi Deneyin</h2>
+            <p>
+              Tüm randevu işlemleriniz ve salon akışımız <strong>randevu.saloona.com.tr</strong>
+              üzerinden yayında.
+            </p>
+          </div>
+          <a href="https://randevu.saloona.com.tr" class="btn btn-gold">
+            randevu.saloona.com.tr'ye Git
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div><strong>Saloon A</strong> — Vitrin &amp; Online Randevu Sistemi</div>
+      <div>© 2026 Saloon A · Tüm hakları saklıdır.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
