@@ -128,42 +128,6 @@
       color: var(--espresso-soft);
     }
 
-    /* Ortak Randevu Butonu */
-    .booking-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 26px;
-      border-radius: 999px;
-      background: var(--espresso);
-      border: 1px solid var(--espresso);
-      color: var(--bg);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      transition: all 0.35s var(--ease);
-      box-shadow: 0 10px 24px rgba(28, 20, 16, 0.12);
-    }
-
-    .booking-btn .arrow {
-      transition: transform 0.35s var(--ease);
-      color: var(--blush);
-    }
-
-    .booking-btn:hover {
-      background: var(--champagne-deep);
-      border-color: var(--champagne-deep);
-      color: #fffaf4;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(150, 107, 60, 0.24);
-    }
-
-    .booking-btn:hover .arrow {
-      color: #fffaf4;
-      transform: translate(2px, -2px);
-    }
-
     /* Görsel Kutuları ve Yer Tutucu */
     .frame {
       position: relative;
@@ -200,7 +164,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       padding: 24px;
       text-align: center;
       background:
@@ -209,17 +173,9 @@
       color: var(--espresso-soft);
     }
 
-    .slot-empty span {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.75rem;
-      color: var(--espresso);
-      letter-spacing: 0.01em;
-    }
-
     .slot-empty small {
-      font-size: 0.66rem;
-      letter-spacing: 0.22em;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--espresso-muted);
     }
@@ -261,7 +217,6 @@
       font-size: 0.98rem;
       font-weight: 300;
       color: var(--espresso-soft);
-      margin-bottom: 38px;
     }
 
     .hero-visual {
@@ -386,34 +341,6 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .gallery-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 28px;
-      margin-bottom: clamp(46px, 6vw, 76px);
-    }
-
-    .gallery-head h2 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(2.6rem, 4.8vw, 4.3rem);
-      line-height: 1;
-      color: var(--espresso);
-    }
-
-    .gallery-head h2 em {
-      font-style: italic;
-      color: var(--champagne-deep);
-    }
-
-    .gallery-head p {
-      max-width: 340px;
-      font-size: 0.9rem;
-      font-weight: 300;
-      color: var(--espresso-soft);
-    }
-
     .lookbook {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -448,21 +375,6 @@
     .look-4 { grid-column: span 4; margin-top: clamp(0px, 5vw, 64px); }
     .look-5 { grid-column: span 4; }
     .look-extra { grid-column: span 4; }
-
-    .look-title {
-      margin-top: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.25rem;
-      color: var(--espresso);
-      transition: color 0.3s var(--ease);
-    }
-
-    .look:hover .look-title {
-      color: var(--champagne-deep);
-    }
 
     /* Düzenleme Paneli */
     .admin-bar {
@@ -614,7 +526,6 @@
       font-size: 0.94rem;
       font-weight: 300;
       color: var(--espresso-soft);
-      margin-bottom: 34px;
     }
 
     .info-panel {
@@ -809,12 +720,6 @@
         padding: 16px 20px;
       }
 
-      .booking-btn {
-        padding: 10px 18px;
-        font-size: 0.68rem;
-      }
-
-      .gallery-head,
       footer {
         flex-direction: column;
         align-items: flex-start;
@@ -846,11 +751,6 @@
       </a>
       <span class="brand-sub">Bayan Kuaförü&amp;Güzellik Salonu</span>
     </div>
-
-    <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="booking-btn">
-      <span>Randevu Al</span>
-      <span class="arrow">↗</span>
-    </a>
   </header>
 
   <section class="hero">
@@ -859,10 +759,6 @@
       <p class="hero-sub">
         Saç renginden kesim dengesine, fön formundan bakım ritüellerine kadar kendinizi en iyi hissedeceğiniz seçkin kadın kuaförü dünyası.
       </p>
-      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="booking-btn">
-        <span>Randevu almak için tıklayın</span>
-        <span class="arrow">↗</span>
-      </a>
     </div>
 
     <div class="hero-visual" id="heroFrame">
@@ -908,11 +804,6 @@
   </section>
 
   <section class="gallery-section reveal" id="vitrin">
-    <div class="gallery-head">
-      <h2>Salon <em>Seçkisi</em></h2>
-      <p>Saç dokularından, renk geçişlerinden ve salon atmosferinden kareler. Büyütmek için tıklayın.</p>
-    </div>
-
     <div class="admin-bar" id="adminBar">
       <div class="admin-bar-top">
         <span class="admin-badge">Düzenleme Modu Aktif</span>
@@ -923,7 +814,7 @@
       </div>
 
       <form class="admin-form" id="addPhotoForm">
-        <input type="text" class="admin-input" id="photoTitleInput" placeholder="Kare adı (örn: Işıltılı Dalga)" />
+        <input type="text" class="admin-input" id="photoTitleInput" placeholder="Kare notu (isteğe bağlı)" />
         <input type="text" class="admin-input" id="photoSrcInput" placeholder="Görsel yolu veya URL (örn: images/kare.jpg)" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <label class="admin-btn" style="cursor:pointer;">
@@ -942,19 +833,11 @@
     <div>
       <h2 class="contact-lead">Size özel bir <em>zaman</em> ayıralım.</h2>
       <p class="contact-note">
-        Dilediğiniz gün ve saat için online randevu alabilir, telefon veya WhatsApp üzerinden kolayca iletişime geçebilirsiniz.
+        Dilediğiniz gün ve saat için telefon veya WhatsApp üzerinden kolayca iletişime geçebilirsiniz.
       </p>
-      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="booking-btn">
-        <span>Randevu almak için tıklayın</span>
-        <span class="arrow">↗</span>
-      </a>
     </div>
 
     <dl class="info-panel">
-      <div class="info-row">
-        <dt>Randevu</dt>
-        <dd><a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer">Randevu almak için tıklayın ↗</a></dd>
-      </div>
       <div class="info-row">
         <dt>Telefon</dt>
         <dd id="phoneText"></dd>
@@ -1004,8 +887,7 @@
     const SALOONA_INFO = {
       phone: "05302523688",
       whatsapp: "05302523688",
-      whatsappMessage: "Merhaba Saloona, randevu ve bilgi almak istiyorum.",
-      bookingUrl: "https://randevu.saloona.com.tr/",
+      whatsappMessage: "Merhaba Saloona, bilgi almak istiyorum.",
       address: "Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Esentepe,+Egitimciler+Cd.+No:44+Tepebasi+Eskisehir"
     };
@@ -1028,11 +910,11 @@
     const DEFAULT_MEDIA = {
       heroImage: "",
       gallery: [
-        { id: "g1", src: "", title: "İpeksi Dalga & Işıltı", layoutClass: "look-1" },
-        { id: "g2", src: "", title: "Sıcak Ton Geçişleri", layoutClass: "look-2" },
-        { id: "g3", src: "", title: "Kesim & Form", layoutClass: "look-3" },
-        { id: "g4", src: "", title: "Bakım Ritüeli", layoutClass: "look-4" },
-        { id: "g5", src: "", title: "Salon Atmosferi", layoutClass: "look-5" }
+        { id: "g1", src: "", layoutClass: "look-1" },
+        { id: "g2", src: "", layoutClass: "look-2" },
+        { id: "g3", src: "", layoutClass: "look-3" },
+        { id: "g4", src: "", layoutClass: "look-4" },
+        { id: "g5", src: "", layoutClass: "look-5" }
       ]
     };
 
@@ -1065,23 +947,23 @@
       document.body.classList.toggle("admin-active", isAdmin);
     }
 
-    function createFrameNode(src, label, sublabel) {
+    function createFrameNode(src) {
       if (!src || !src.trim()) {
         const empty = document.createElement("div");
         empty.className = "slot-empty";
-        empty.innerHTML = `<span>${label}</span><small>${sublabel || "Salon Karesi"}</small>`;
+        empty.innerHTML = `<small>SALOONA®</small>`;
         return empty;
       }
 
       const img = document.createElement("img");
       img.src = src.trim();
-      img.alt = label;
+      img.alt = "SALOONA®";
       img.loading = "lazy";
 
       img.addEventListener("error", () => {
         const fallback = document.createElement("div");
         fallback.className = "slot-empty";
-        fallback.innerHTML = `<span>${label}</span><small>Görsel Yüklenemedi</small>`;
+        fallback.innerHTML = `<small>Görsel Yüklenemedi</small>`;
         img.replaceWith(fallback);
       });
 
@@ -1094,7 +976,7 @@
 
       const box = document.createElement("div");
       box.className = "frame";
-      box.appendChild(createFrameNode(mediaState.heroImage, "Saloona®", "Bayan Kuaförü"));
+      box.appendChild(createFrameNode(mediaState.heroImage));
       heroFrame.prepend(box);
     }
 
@@ -1105,9 +987,8 @@
       const lookbook = document.getElementById("lookbook");
       lookbook.innerHTML = "";
 
-      mediaState.gallery.forEach((item, idx) => {
+      mediaState.gallery.forEach((item) => {
         const layoutClass = item.layoutClass || "look-extra";
-        const label = item.title || `Salon Karesi ${idx + 1}`;
 
         const card = document.createElement("article");
         card.className = `look ${layoutClass}`;
@@ -1117,7 +998,7 @@
 
         const frame = document.createElement("div");
         frame.className = "frame";
-        const mediaEl = createFrameNode(item.src, label, "Saloona®");
+        const mediaEl = createFrameNode(item.src);
         frame.appendChild(mediaEl);
 
         const actions = document.createElement("div");
@@ -1157,19 +1038,14 @@
         frameWrap.appendChild(frame);
         frameWrap.appendChild(actions);
 
-        const titleEl = document.createElement("div");
-        titleEl.className = "look-title";
-        titleEl.textContent = label;
-
         card.appendChild(frameWrap);
-        card.appendChild(titleEl);
         lookbook.appendChild(card);
 
         card.addEventListener("click", () => {
           if (isAdmin) return;
           if (mediaEl.tagName === "IMG" && mediaEl.complete && mediaEl.naturalWidth > 0) {
             lightboxImg.src = mediaEl.src;
-            lightboxImg.alt = label;
+            lightboxImg.alt = "SALOONA®";
             lightbox.classList.add("open");
           }
         });
@@ -1211,14 +1087,12 @@
 
     document.getElementById("addPhotoForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const titleVal = document.getElementById("photoTitleInput").value.trim();
       const srcVal = pendingFileDataUrl || photoSrcInput.value.trim();
       if (!srcVal) return;
 
       mediaState.gallery.push({
         id: "g_" + Date.now(),
         src: srcVal,
-        title: titleVal || `Salon Karesi ${mediaState.gallery.length + 1}`,
         layoutClass: "look-extra"
       });
 
