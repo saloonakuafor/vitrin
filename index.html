@@ -16,6 +16,7 @@
       --ink-muted: rgba(244, 239, 232, 0.62);
       --line: rgba(244, 239, 232, 0.14);
       --gold: #c8a27a;
+      --danger: #d96b6b;
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -43,6 +44,10 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
     }
 
     /* Üst Çubuk */
@@ -129,6 +134,8 @@
       position: relative;
       overflow: hidden;
       background: #1d1915;
+      width: 100%;
+      height: 100%;
     }
 
     .frame img {
@@ -179,7 +186,7 @@
       opacity: 0.65;
     }
 
-    /* Hero: Tam Ekran Editöryel Açılış */
+    /* Hero */
     .hero {
       position: relative;
       min-height: 100svh;
@@ -233,6 +240,7 @@
       height: min(76vh, 760px);
       border-radius: 2px;
       border: 1px solid var(--line);
+      position: relative;
     }
 
     /* Kayan Marka Şeridi */
@@ -264,7 +272,7 @@
       to { transform: translateX(-50%); }
     }
 
-    /* Manifesto / Atmosfer Bölümü */
+    /* Manifesto */
     .manifesto {
       display: grid;
       grid-template-columns: 0.42fr 1fr;
@@ -308,7 +316,7 @@
       font-weight: 300;
     }
 
-    /* Editöryel Galeri (Asimetrik Vitrin) */
+    /* Editöryel Galeri */
     .atelier {
       padding: clamp(80px, 11vw, 140px) clamp(20px, 4vw, 56px);
       border-bottom: 1px solid var(--line);
@@ -349,13 +357,23 @@
 
     .look {
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
     }
 
-    .look-1 { grid-column: span 7; aspect-ratio: 4 / 5; }
-    .look-2 { grid-column: span 5; aspect-ratio: 3 / 4; align-self: center; }
-    .look-3 { grid-column: span 4; aspect-ratio: 3 / 4; }
-    .look-4 { grid-column: span 4; aspect-ratio: 3 / 4; margin-top: clamp(0px, 5vw, 64px); }
-    .look-5 { grid-column: span 4; aspect-ratio: 3 / 4; }
+    .look .frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+    }
+
+    .look-1 .frame-wrap { aspect-ratio: 4 / 5; }
+    .look-1 { grid-column: span 7; }
+    .look-2 { grid-column: span 5; align-self: center; }
+    .look-3 { grid-column: span 4; }
+    .look-4 { grid-column: span 4; margin-top: clamp(0px, 5vw, 64px); }
+    .look-5 { grid-column: span 4; }
+    .look-extra { grid-column: span 4; }
 
     .look-meta {
       display: flex;
@@ -378,7 +396,126 @@
       color: var(--ink);
     }
 
-    /* İletişim ve Randevu Alanı */
+    /* Düzenleme Modu Kontrolleri */
+    .admin-bar {
+      display: none;
+      margin-bottom: 32px;
+      padding: 22px 24px;
+      border: 1px solid rgba(200, 162, 122, 0.45);
+      background: var(--bg-elevated);
+      border-radius: 4px;
+    }
+
+    body.admin-active .admin-bar {
+      display: block;
+    }
+
+    .admin-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .admin-badge {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .admin-form {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .admin-input {
+      width: 100%;
+      padding: 11px 14px;
+      background: #110f0d;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+      font-size: 0.85rem;
+    }
+
+    .admin-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .admin-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .admin-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .admin-btn.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #110f0d;
+      font-weight: 500;
+    }
+
+    .admin-btn.primary:hover {
+      background: var(--paper);
+      border-color: var(--paper);
+    }
+
+    .card-actions {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      gap: 6px;
+    }
+
+    body.admin-active .card-actions {
+      display: flex;
+    }
+
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 239, 232, 0.25);
+      background: rgba(17, 15, 13, 0.88);
+      color: var(--ink);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .mini-btn.del:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* İletişim */
     .contact {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -466,19 +603,43 @@
       color: var(--ink-muted);
     }
 
-    /* Lightbox */
-    .lightbox {
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .login-link {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .login-link:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* Lightbox & Giriş Modalı */
+    .overlay-modal {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(10, 9, 8, 0.94);
+      background: rgba(10, 9, 8, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 24px;
     }
 
-    .lightbox.open {
+    .overlay-modal.open {
       display: flex;
     }
 
@@ -489,7 +650,7 @@
       border: 1px solid var(--line);
     }
 
-    .lightbox-x {
+    .modal-x {
       position: fixed;
       top: 24px;
       right: 28px;
@@ -497,10 +658,43 @@
       height: 44px;
       border-radius: 50%;
       border: 1px solid var(--line);
-      background: transparent;
+      background: rgba(17, 15, 13, 0.8);
       color: var(--ink);
       font-size: 1.1rem;
       cursor: pointer;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      padding: 32px 28px;
+      border-radius: 4px;
+    }
+
+    .login-box h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .login-box p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .login-box .admin-input {
+      margin-bottom: 14px;
+    }
+
+    .login-err {
+      font-size: 0.78rem;
+      color: var(--danger);
+      margin-bottom: 12px;
+      min-height: 18px;
     }
 
     /* Responsive */
@@ -528,9 +722,14 @@
       .look-2,
       .look-3,
       .look-4,
-      .look-5 {
+      .look-5,
+      .look-extra {
         grid-column: span 6;
         margin-top: 0;
+      }
+
+      .admin-form {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -569,7 +768,8 @@
       .look-2,
       .look-3,
       .look-4,
-      .look-5 {
+      .look-5,
+      .look-extra {
         grid-column: span 12;
       }
 
@@ -589,7 +789,7 @@
       <a href="#atmosfer" class="nav-item">Atmosfer</a>
       <a href="#vitrin" class="nav-item">Vitrin</a>
       <a href="#iletisim" class="nav-item">İletişim</a>
-      <a href="https://randevu.saloona.com.tr/" class="pill-link" data-booking>Randevu Al ↗</a>
+      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="pill-link">Randevu Al ↗</a>
     </nav>
 
     <button class="burger" id="burger" aria-label="Menü">☰</button>
@@ -602,10 +802,15 @@
       <p class="hero-sub">
         Gürültüden uzak, dingin ve seçkin bir alan. Kendinize ayırdığınız en rafine zaman.
       </p>
-      <a href="https://randevu.saloona.com.tr/" class="pill-link" data-booking>Randevu Al ↗</a>
+      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="pill-link">Randevu Al ↗</a>
     </div>
 
-    <div class="frame hero-visual" id="heroFrame"></div>
+    <div class="hero-visual" id="heroFrame">
+      <div class="card-actions">
+        <button type="button" class="mini-btn" id="heroChangeBtn">Değiştir</button>
+        <button type="button" class="mini-btn del" id="heroClearBtn">Sil</button>
+      </div>
+    </div>
   </section>
 
   <div class="marquee" aria-hidden="true">
@@ -644,6 +849,29 @@
       <p>Salondan ve dokulardan süzülen seçkiler. Büyütmek için görsele tıklayın.</p>
     </div>
 
+    <!-- Giriş Yapıldığında Açılan Düzenleme Paneli -->
+    <div class="admin-bar" id="adminBar">
+      <div class="admin-bar-top">
+        <span class="admin-badge">Düzenleme Modu Aktif</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="admin-btn" id="resetDefaultBtn">Varsayılana Dön</button>
+          <button type="button" class="admin-btn" id="logoutBtn">Çıkış Yap</button>
+        </div>
+      </div>
+
+      <form class="admin-form" id="addPhotoForm">
+        <input type="text" class="admin-input" id="photoTitleInput" placeholder="Kare adı (örn: Salon Işığı)" />
+        <input type="text" class="admin-input" id="photoSrcInput" placeholder="Görsel yolu veya URL (örn: images/kare.jpg)" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <label class="admin-btn" style="cursor:pointer;">
+            Dosya Seç
+            <input type="file" accept="image/*" id="photoFileInput" hidden />
+          </label>
+          <button type="submit" class="admin-btn primary">Ekle</button>
+        </div>
+      </form>
+    </div>
+
     <div class="lookbook" id="lookbook"></div>
   </section>
 
@@ -651,13 +879,13 @@
     <div>
       <span class="kicker">02 / İletişim</span>
       <h2 class="contact-lead">Size özel bir <em>zaman</em> ayıralım.</h2>
-      <a href="https://randevu.saloona.com.tr/" class="contact-cta" data-booking>Randevu Al ↗</a>
+      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="contact-cta">Randevu Al ↗</a>
     </div>
 
     <dl class="info-rows">
       <div class="info-row">
         <dt>Randevu</dt>
-        <dd><a href="https://randevu.saloona.com.tr/" data-booking id="bookingText">Randevu Al ↗</a></dd>
+        <dd><a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer">Randevu Al ↗</a></dd>
       </div>
       <div class="info-row">
         <dt>Telefon</dt>
@@ -674,45 +902,98 @@
     </dl>
   </section>
 
+  <!-- En Alt Kısım: Giriş Butonu Burada -->
   <footer>
     <span>SALOONA</span>
-    <span>© <span id="yr"></span></span>
+    <div class="footer-right">
+      <span>© <span id="yr"></span></span>
+      <button type="button" class="login-link" id="openLoginBtn">Giriş</button>
+    </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-x" id="lightboxX" aria-label="Kapat">✕</button>
+  <!-- Görsel Büyütme Penceresi -->
+  <div class="overlay-modal lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="modal-x" id="lightboxX" aria-label="Kapat">✕</button>
     <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- Yönetim Giriş Penceresi -->
+  <div class="overlay-modal" id="loginModal" aria-hidden="true">
+    <div class="login-box">
+      <h3>Giriş</h3>
+      <p>Görsel eklemek veya silmek için şifreyi girin.</p>
+      <form id="loginForm">
+        <input type="password" class="admin-input" id="passInput" placeholder="Şifre" autocomplete="current-password" required />
+        <div class="login-err" id="loginErr"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="admin-btn" id="cancelLoginBtn">İptal</button>
+          <button type="submit" class="admin-btn primary">Giriş Yap</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
     // =========================================================================
-    // KENDİ GÖRSELLERİNİ VE BAĞLANTILARINI BURADAN YÖNET
-    // Boş bırakırsan ("") otomatik olarak zarif yer tutucu görünür.
-    // Örnek: "images/hero.jpg" veya "https://..."
+    // AYARLAR
     // =========================================================================
-    const SALOONA_CONFIG = {
-      appointmentUrl: "https://randevu.saloona.com.tr/",
-      phone: "",          // Örn: "+90 555 000 00 00"
-      address: "",        // Örn: "Vişnelik Mah. ... Eskişehir"
-      mapsUrl: "https://maps.google.com",
-      hours: "",          // Örn: "09:30 – 20:00"
+    const ADMIN_PASS = "saloona2026"; // İstediğin şifreyle değiştir
+    const STORAGE_KEY = "saloona_media_v1";
 
+    const SALOONA_INFO = {
+      phone: "",
+      address: "",
+      mapsUrl: "https://maps.google.com",
+      hours: ""
+    };
+
+    const DEFAULT_MEDIA = {
       heroImage: "",
       gallery: [
-        { src: "", no: "01", title: "Salon Atmosferi", layoutClass: "look-1" },
-        { src: "", no: "02", title: "Dokular & Işık", layoutClass: "look-2" },
-        { src: "", no: "03", title: "Kare I", layoutClass: "look-3" },
-        { src: "", no: "04", title: "Kare II", layoutClass: "look-4" },
-        { src: "", no: "05", title: "Kare III", layoutClass: "look-5" }
+        { id: "g1", src: "", no: "01", title: "Salon Atmosferi", layoutClass: "look-1" },
+        { id: "g2", src: "", no: "02", title: "Dokular & Işık", layoutClass: "look-2" },
+        { id: "g3", src: "", no: "03", title: "Kare I", layoutClass: "look-3" },
+        { id: "g4", src: "", no: "04", title: "Kare II", layoutClass: "look-4" },
+        { id: "g5", src: "", no: "05", title: "Kare III", layoutClass: "look-5" }
       ]
     };
 
-    function createFrameContent(src, label, sublabel) {
-      const wrap = document.createElement("div");
+    function loadMediaState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_MEDIA);
+        const parsed = JSON.parse(raw);
+        return {
+          heroImage: typeof parsed.heroImage === "string" ? parsed.heroImage : "",
+          gallery: Array.isArray(parsed.gallery) ? parsed.gallery : structuredClone(DEFAULT_MEDIA.gallery)
+        };
+      } catch {
+        return structuredClone(DEFAULT_MEDIA);
+      }
+    }
+
+    function saveMediaState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        alert("Tarayıcı depolama sınırı doldu. Dosya yerine doğrudan görsel URL/dosya yolu kullanın.");
+      }
+    }
+
+    let mediaState = loadMediaState();
+    let isAdmin = sessionStorage.getItem("saloona_admin_auth") === "1";
+
+    function syncAdminUI() {
+      document.body.classList.toggle("admin-active", isAdmin);
+      document.getElementById("openLoginBtn").textContent = isAdmin ? "Düzenleniyor" : "Giriş";
+    }
+
+    function createFrameNode(src, label, sublabel) {
       if (!src || !src.trim()) {
-        wrap.className = "slot-empty";
-        wrap.innerHTML = `<span>${label}</span><small>${sublabel || "Görsel Bekleniyor"}</small>`;
-        return wrap;
+        const empty = document.createElement("div");
+        empty.className = "slot-empty";
+        empty.innerHTML = `<span>${label}</span><small>${sublabel || "Görsel Bekleniyor"}</small>`;
+        return empty;
       }
 
       const img = document.createElement("img");
@@ -730,68 +1011,200 @@
       return img;
     }
 
-    // Hero görseli
-    const heroFrame = document.getElementById("heroFrame");
-    heroFrame.appendChild(createFrameContent(SALOONA_CONFIG.heroImage, "Saloona", "Baş Görsel"));
+    function renderHero() {
+      const heroFrame = document.getElementById("heroFrame");
+      heroFrame.querySelectorAll(".frame, .slot-empty").forEach((el) => el.remove());
 
-    // Galeri kartları
-    const lookbook = document.getElementById("lookbook");
+      const box = document.createElement("div");
+      box.className = "frame";
+      box.appendChild(createFrameNode(mediaState.heroImage, "Saloona", "Baş Görsel"));
+      heroFrame.prepend(box);
+    }
+
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
 
-    SALOONA_CONFIG.gallery.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = `look ${item.layoutClass || ""}`;
+    function renderGallery() {
+      const lookbook = document.getElementById("lookbook");
+      lookbook.innerHTML = "";
 
-      const frame = document.createElement("div");
-      frame.className = "frame";
-      frame.style.width = "100%";
-      frame.style.height = "100%";
+      mediaState.gallery.forEach((item, idx) => {
+        const no = String(idx + 1).padStart(2, "0");
+        const layoutClass = item.layoutClass || "look-extra";
 
-      const mediaEl = createFrameContent(item.src, item.title, `Kare ${item.no}`);
-      frame.appendChild(mediaEl);
+        const card = document.createElement("article");
+        card.className = `look ${layoutClass}`;
 
-      const meta = document.createElement("div");
-      meta.className = "look-meta";
-      meta.innerHTML = `<span>No. ${item.no}</span><strong>${item.title}</strong>`;
+        const frameWrap = document.createElement("div");
+        frameWrap.className = "frame-wrap";
 
-      card.appendChild(frame);
-      card.appendChild(meta);
-      lookbook.appendChild(card);
+        const frame = document.createElement("div");
+        frame.className = "frame";
+        const mediaEl = createFrameNode(item.src, item.title || `Kare ${no}`, `Kare ${no}`);
+        frame.appendChild(mediaEl);
 
-      card.addEventListener("click", () => {
-        if (mediaEl.tagName === "IMG" && mediaEl.complete && mediaEl.naturalWidth > 0) {
-          lightboxImg.src = mediaEl.src;
-          lightboxImg.alt = item.title;
-          lightbox.classList.add("open");
-        }
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "mini-btn";
+        editBtn.textContent = "Değiştir";
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const nextSrc = prompt("Yeni görsel dosya yolu veya URL girin:", item.src || "");
+          if (nextSrc === null) return;
+          item.src = nextSrc.trim();
+          saveMediaState(mediaState);
+          renderGallery();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn del";
+        delBtn.textContent = "Sil";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (item.src) {
+            item.src = "";
+          } else {
+            mediaState.gallery = mediaState.gallery.filter((g) => g.id !== item.id);
+          }
+          saveMediaState(mediaState);
+          renderGallery();
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        frameWrap.appendChild(frame);
+        frameWrap.appendChild(actions);
+
+        const meta = document.createElement("div");
+        meta.className = "look-meta";
+        meta.innerHTML = `<span>No. ${no}</span><strong>${item.title || `Kare ${no}`}</strong>`;
+
+        card.appendChild(frameWrap);
+        card.appendChild(meta);
+        lookbook.appendChild(card);
+
+        card.addEventListener("click", () => {
+          if (isAdmin) return;
+          if (mediaEl.tagName === "IMG" && mediaEl.complete && mediaEl.naturalWidth > 0) {
+            lightboxImg.src = mediaEl.src;
+            lightboxImg.alt = item.title || "";
+            lightbox.classList.add("open");
+          }
+        });
       });
+    }
+
+    // Hero görsel düzenleme butonları
+    document.getElementById("heroChangeBtn").addEventListener("click", () => {
+      const nextHero = prompt("Hero görseli dosya yolu veya URL girin:", mediaState.heroImage || "");
+      if (nextHero === null) return;
+      mediaState.heroImage = nextHero.trim();
+      saveMediaState(mediaState);
+      renderHero();
     });
 
-    // İletişim & Randevu bilgileri
-    const bookingHref = SALOONA_CONFIG.appointmentUrl || "https://randevu.saloona.com.tr/";
-    document.querySelectorAll("[data-booking]").forEach((el) => {
-      el.setAttribute("href", bookingHref);
-      if (bookingHref.startsWith("http")) {
-        el.setAttribute("target", "_blank");
-        el.setAttribute("rel", "noopener noreferrer");
+    document.getElementById("heroClearBtn").addEventListener("click", () => {
+      mediaState.heroImage = "";
+      saveMediaState(mediaState);
+      renderHero();
+    });
+
+    // Yeni görsel ekleme (URL/yol veya dosya seçimi)
+    let pendingFileDataUrl = "";
+    const photoFileInput = document.getElementById("photoFileInput");
+    const photoSrcInput = document.getElementById("photoSrcInput");
+
+    photoFileInput.addEventListener("change", () => {
+      const file = photoFileInput.files && photoFileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingFileDataUrl = String(reader.result || "");
+        photoSrcInput.value = file.name;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    photoSrcInput.addEventListener("input", () => {
+      pendingFileDataUrl = "";
+    });
+
+    document.getElementById("addPhotoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleVal = document.getElementById("photoTitleInput").value.trim();
+      const srcVal = pendingFileDataUrl || photoSrcInput.value.trim();
+      if (!srcVal) return;
+
+      mediaState.gallery.push({
+        id: "g_" + Date.now(),
+        src: srcVal,
+        title: titleVal || `Kare ${String(mediaState.gallery.length + 1).padStart(2, "0")}`,
+        layoutClass: "look-extra"
+      });
+
+      saveMediaState(mediaState);
+      renderGallery();
+
+      document.getElementById("photoTitleInput").value = "";
+      photoSrcInput.value = "";
+      photoFileInput.value = "";
+      pendingFileDataUrl = "";
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      mediaState = structuredClone(DEFAULT_MEDIA);
+      saveMediaState(mediaState);
+      renderHero();
+      renderGallery();
+    });
+
+    // Giriş / Çıkış işlemleri
+    const loginModal = document.getElementById("loginModal");
+    const passInput = document.getElementById("passInput");
+    const loginErr = document.getElementById("loginErr");
+
+    document.getElementById("openLoginBtn").addEventListener("click", () => {
+      if (isAdmin) {
+        document.getElementById("vitrin").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      loginErr.textContent = "";
+      passInput.value = "";
+      loginModal.classList.add("open");
+      setTimeout(() => passInput.focus(), 50);
+    });
+
+    document.getElementById("cancelLoginBtn").addEventListener("click", () => {
+      loginModal.classList.remove("open");
+    });
+
+    loginModal.addEventListener("click", (e) => {
+      if (e.target === loginModal) loginModal.classList.remove("open");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passInput.value === ADMIN_PASS) {
+        isAdmin = true;
+        sessionStorage.setItem("saloona_admin_auth", "1");
+        syncAdminUI();
+        loginModal.classList.remove("open");
+        document.getElementById("vitrin").scrollIntoView({ behavior: "smooth" });
+      } else {
+        loginErr.textContent = "Şifre hatalı.";
       }
     });
-    document.getElementById("bookingText").textContent = "Randevu Al ↗";
 
-    if (SALOONA_CONFIG.phone) {
-      const telClean = SALOONA_CONFIG.phone.replace(/[^+\d]/g, "");
-      document.getElementById("phoneText").innerHTML = `<a href="tel:${telClean}">${SALOONA_CONFIG.phone}</a>`;
-    }
-
-    if (SALOONA_CONFIG.address) {
-      document.getElementById("addressText").innerHTML =
-        `${SALOONA_CONFIG.address} — <a href="${SALOONA_CONFIG.mapsUrl}" target="_blank" rel="noopener noreferrer">Harita</a>`;
-    }
-
-    if (SALOONA_CONFIG.hours) {
-      document.getElementById("hoursText").textContent = SALOONA_CONFIG.hours;
-    }
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      isAdmin = false;
+      sessionStorage.removeItem("saloona_admin_auth");
+      syncAdminUI();
+    });
 
     // Lightbox kapatma
     function closeLightbox() {
@@ -803,8 +1216,24 @@
       if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
+      if (e.key === "Escape") {
+        closeLightbox();
+        loginModal.classList.remove("open");
+      }
     });
+
+    // İletişim bilgileri
+    if (SALOONA_INFO.phone) {
+      const telClean = SALOONA_INFO.phone.replace(/[^+\d]/g, "");
+      document.getElementById("phoneText").innerHTML = `<a href="tel:${telClean}">${SALOONA_INFO.phone}</a>`;
+    }
+    if (SALOONA_INFO.address) {
+      document.getElementById("addressText").innerHTML =
+        `${SALOONA_INFO.address} — <a href="${SALOONA_INFO.mapsUrl}" target="_blank" rel="noopener noreferrer">Harita</a>`;
+    }
+    if (SALOONA_INFO.hours) {
+      document.getElementById("hoursText").textContent = SALOONA_INFO.hours;
+    }
 
     // Üst bar ve mobil menü
     const topbar = document.getElementById("topbar");
@@ -820,6 +1249,10 @@
     );
 
     document.getElementById("yr").textContent = new Date().getFullYear();
+
+    syncAdminUI();
+    renderHero();
+    renderGallery();
   </script>
 </body>
 </html>
