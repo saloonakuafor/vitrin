@@ -406,15 +406,6 @@
       box-shadow: 0 24px 52px rgba(28, 20, 16, 0.14);
     }
 
-    .look-caption {
-      margin-top: 10px;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.12rem;
-      color: var(--espresso-soft);
-      letter-spacing: 0.02em;
-    }
-
     .look-1 .frame-wrap { aspect-ratio: 4 / 5; }
     .look-1 { grid-column: span 7; }
     .look-2 { grid-column: span 5; align-self: center; }
@@ -457,16 +448,16 @@
       font-weight: 600;
     }
 
-    .admin-form {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr auto;
-      gap: 12px;
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       align-items: center;
     }
 
     .admin-status {
-      margin-top: 10px;
-      font-size: 0.8rem;
+      margin-top: 12px;
+      font-size: 0.82rem;
       color: var(--espresso-soft);
       min-height: 18px;
     }
@@ -737,15 +728,6 @@
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
     }
 
-    .lightbox-caption {
-      color: #fffaf4;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.25rem;
-      letter-spacing: 0.04em;
-      text-align: center;
-    }
-
     .modal-x {
       position: fixed;
       top: 24px;
@@ -823,10 +805,6 @@
         grid-column: span 6;
         margin-top: 0;
       }
-
-      .admin-form {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (max-width: 680px) {
@@ -888,8 +866,8 @@
 
     <div class="hero-visual" id="heroFrame">
       <div class="card-actions">
-        <button type="button" class="mini-btn" id="heroChangeBtn">Değiştir</button>
-        <button type="button" class="mini-btn del" id="heroClearBtn">Sil</button>
+        <button type="button" class="mini-btn" id="heroChangeBtn">RESİM EKLE</button>
+        <button type="button" class="mini-btn del" id="heroClearBtn">SİL</button>
       </div>
     </div>
   </section>
@@ -931,22 +909,15 @@
   <section class="gallery-section reveal" id="vitrin">
     <div class="admin-bar" id="adminBar">
       <div class="admin-bar-top">
-        <span class="admin-badge">Düzenleme Modu Aktif</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="admin-btn" id="resetDefaultBtn">Varsayılana Dön</button>
-          <button type="button" class="admin-btn" id="logoutBtn">Çıkış Yap</button>
+        <span class="admin-badge">Düzenleme Modu</span>
+        <div class="admin-actions">
+          <button type="button" class="admin-btn" id="pickFileBtn">RESİM EKLE</button>
+          <button type="button" class="admin-btn primary" id="savePhotoBtn">KAYDET</button>
+          <button type="button" class="admin-btn" id="resetDefaultBtn">SIFIRLA</button>
+          <button type="button" class="admin-btn" id="logoutBtn">ÇIKIŞ</button>
+          <input type="file" accept="image/*" id="photoFileInput" style="display:none;" />
         </div>
       </div>
-
-      <form class="admin-form" id="addPhotoForm">
-        <input type="text" class="admin-input" id="photoTitleInput" placeholder="Kare notu (isteğe bağlı)" />
-        <input type="text" class="admin-input" id="photoSrcInput" placeholder="Görsel yolu veya URL (örn: images/kare.jpg)" />
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="admin-btn" id="pickFileBtn">Galeriden Seç</button>
-          <input type="file" accept="image/*" id="photoFileInput" style="display:none;" />
-          <button type="submit" class="admin-btn primary" id="submitPhotoBtn">Ekle</button>
-        </div>
-      </form>
       <div class="admin-status" id="adminStatusMsg"></div>
     </div>
 
@@ -996,7 +967,6 @@
     <button type="button" class="modal-x" id="lightboxX" aria-label="Kapat">?</button>
     <div class="lightbox-inner">
       <img id="lightboxImg" src="" alt="" />
-      <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
   </div>
 
@@ -1004,7 +974,7 @@
   <div class="overlay-modal" id="loginModal" aria-hidden="true">
     <div class="login-box">
       <h3>SALOONA®</h3>
-      <p>Görsel eklemek veya silmek için şifreyi girin.</p>
+      <p>Şifreyi girin.</p>
       <form id="loginForm">
         <input type="password" class="admin-input" id="passInput" placeholder="Şifre" autocomplete="current-password" required />
         <div class="login-err" id="loginErr"></div>
@@ -1046,13 +1016,12 @@
 
     const DEFAULT_MEDIA = {
       heroImage: "",
-      heroCaption: "SALOONA®",
       gallery: [
-        { id: "g1", src: "", caption: "", layoutClass: "look-1" },
-        { id: "g2", src: "", caption: "", layoutClass: "look-2" },
-        { id: "g3", src: "", caption: "", layoutClass: "look-3" },
-        { id: "g4", src: "", caption: "", layoutClass: "look-4" },
-        { id: "g5", src: "", caption: "", layoutClass: "look-5" }
+        { id: "g1", src: "", layoutClass: "look-1" },
+        { id: "g2", src: "", layoutClass: "look-2" },
+        { id: "g3", src: "", layoutClass: "look-3" },
+        { id: "g4", src: "", layoutClass: "look-4" },
+        { id: "g5", src: "", layoutClass: "look-5" }
       ]
     };
 
@@ -1073,7 +1042,6 @@
         return {
           id: match.id || slot.id,
           src: typeof match.url === "string" ? match.url : (typeof match.src === "string" ? match.src : ""),
-          caption: typeof match.note === "string" ? match.note : (typeof match.caption === "string" ? match.caption : ""),
           layoutClass: slot.layoutClass
         };
       });
@@ -1081,13 +1049,11 @@
       const extraItems = remoteGallery.slice(base.gallery.length).map((match, i) => ({
         id: match.id || ("g_remote_" + i),
         src: typeof match.url === "string" ? match.url : (typeof match.src === "string" ? match.src : ""),
-        caption: typeof match.note === "string" ? match.note : (typeof match.caption === "string" ? match.caption : ""),
         layoutClass: "look-extra"
       }));
 
       return {
         heroImage,
-        heroCaption: "SALOONA®",
         gallery: gallery.concat(extraItems)
       };
     }
@@ -1099,7 +1065,6 @@
         const parsed = JSON.parse(raw);
         return {
           heroImage: typeof parsed.heroImage === "string" ? parsed.heroImage : "",
-          heroCaption: typeof parsed.heroCaption === "string" ? parsed.heroCaption : "SALOONA®",
           gallery: Array.isArray(parsed.gallery) ? parsed.gallery : cloneDefaultMedia().gallery
         };
       } catch {
@@ -1121,14 +1086,14 @@
       const res = await fetch(VITRIN_API_URL, { method: "GET", cache: "no-store" });
       const json = await res.json();
       if (!json || !json.ok) {
-        throw new Error((json && json.error) || "Vitrin verisi okunamadı.");
+        throw new Error((json && json.error) || "Veri okunamadı.");
       }
       return json.data;
     }
 
     async function apiPostAction(bodyObj) {
       if (!VITRIN_API_URL) {
-        throw new Error("API bağlantısı tanımlı değil.");
+        throw new Error("Bağlantı tanımlı değil.");
       }
       const res = await fetch(VITRIN_API_URL, {
         method: "POST",
@@ -1137,7 +1102,7 @@
       });
       const json = await res.json();
       if (!json || !json.ok) {
-        throw new Error((json && json.error) || "İşlem tamamlanamadı.");
+        throw new Error((json && json.error) || "İşlem başarısız.");
       }
       return json.data;
     }
@@ -1151,13 +1116,16 @@
 
     let mediaState = loadMediaState();
     let isAdmin = sessionStorage.getItem("saloona_admin_auth") === "1";
+    let pendingFileDataUrl = "";
+    let pendingTargetMode = "new"; // "new" | "hero" | "replace"
+    let pendingReplaceIndex = -1;
 
     function syncAdminUI() {
       document.body.classList.toggle("admin-active", isAdmin);
       if (!isAdmin) setAdminStatus("", false);
     }
 
-    function createFrameNode(src, altText) {
+    function createFrameNode(src) {
       if (!src || !src.trim()) {
         const empty = document.createElement("div");
         empty.className = "slot-empty";
@@ -1167,13 +1135,13 @@
 
       const img = document.createElement("img");
       img.src = src.trim();
-      img.alt = altText && altText.trim() ? altText.trim() : "SALOONA®";
+      img.alt = "SALOONA®";
       img.loading = "lazy";
 
       img.addEventListener("error", () => {
         const fallback = document.createElement("div");
         fallback.className = "slot-empty";
-        fallback.innerHTML = `<small>Görsel Yüklenemedi</small>`;
+        fallback.innerHTML = `<small>SALOONA®</small>`;
         img.replaceWith(fallback);
       });
 
@@ -1186,21 +1154,87 @@
 
       const box = document.createElement("div");
       box.className = "frame";
-      box.appendChild(createFrameNode(mediaState.heroImage, mediaState.heroCaption || "SALOONA®"));
+      box.appendChild(createFrameNode(mediaState.heroImage));
       heroFrame.prepend(box);
     }
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    const pickFileBtn = document.getElementById("pickFileBtn");
+    const savePhotoBtn = document.getElementById("savePhotoBtn");
+    const photoFileInput = document.getElementById("photoFileInput");
+
+    function openPicker(mode, index) {
+      pendingTargetMode = mode || "new";
+      pendingReplaceIndex = typeof index === "number" ? index : -1;
+      setAdminStatus("", false);
+      photoFileInput.value = "";
+      photoFileInput.click();
+    }
+
+    async function savePendingImage() {
+      if (!pendingFileDataUrl) {
+        setAdminStatus("Önce RESİM EKLE ile galeriden bir fotoğraf seçin.", true);
+        return;
+      }
+
+      pickFileBtn.disabled = true;
+      savePhotoBtn.disabled = true;
+      setAdminStatus("Kaydediliyor...", false);
+
+      try {
+        const target = pendingTargetMode === "hero" ? "hero" : "gallery";
+        const remoteData = await apiPostAction({
+          action: "upload",
+          target: target,
+          dataUrl: pendingFileDataUrl
+        });
+
+        let normalized = normalizeRemoteData(remoteData);
+
+        if (pendingTargetMode === "replace" && pendingReplaceIndex >= 0 && normalized.gallery.length > 0) {
+          const uploadedItem = normalized.gallery[0];
+          const rest = normalized.gallery.slice(1);
+          if (pendingReplaceIndex < mediaState.gallery.length) {
+            const targetSlot = mediaState.gallery[pendingReplaceIndex];
+            const updatedGallery = mediaState.gallery.map((g, idx) =>
+              idx === pendingReplaceIndex
+                ? { id: uploadedItem.id, src: uploadedItem.src, layoutClass: g.layoutClass }
+                : g
+            );
+            mediaState = {
+              heroImage: normalized.heroImage,
+              gallery: updatedGallery.concat(rest)
+            };
+          } else {
+            mediaState = normalized;
+          }
+        } else {
+          mediaState = normalized;
+        }
+
+        saveMediaState(mediaState);
+        renderHero();
+        renderGallery();
+        pendingFileDataUrl = "";
+        pendingTargetMode = "new";
+        pendingReplaceIndex = -1;
+        setAdminStatus("Kaydedildi.", false);
+      } catch (err) {
+        setAdminStatus(err && err.message ? err.message : "Kaydedilemedi.", true);
+      } finally {
+        pickFileBtn.disabled = false;
+        savePhotoBtn.disabled = false;
+      }
+    }
 
     function renderGallery() {
       const lookbook = document.getElementById("lookbook");
       lookbook.innerHTML = "";
 
-      mediaState.gallery.forEach((item) => {
+      mediaState.gallery.forEach((item, index) => {
         const layoutClass = item.layoutClass || "look-extra";
-        const captionText = typeof item.caption === "string" ? item.caption.trim() : "";
 
         const card = document.createElement("article");
         card.className = `look ${layoutClass}`;
@@ -1210,54 +1244,25 @@
 
         const frame = document.createElement("div");
         frame.className = "frame";
-        const mediaEl = createFrameNode(item.src, captionText || "SALOONA®");
+        const mediaEl = createFrameNode(item.src);
         frame.appendChild(mediaEl);
 
         const actions = document.createElement("div");
         actions.className = "card-actions";
 
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "mini-btn";
-        editBtn.textContent = "Değiştir";
-        editBtn.addEventListener("click", async (e) => {
+        const addSlotBtn = document.createElement("button");
+        addSlotBtn.type = "button";
+        addSlotBtn.className = "mini-btn";
+        addSlotBtn.textContent = "RESİM EKLE";
+        addSlotBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          const nextSrc = prompt("Yeni görsel dosya yolu veya URL girin:", item.src || "");
-          if (nextSrc === null) return;
-          const nextCaption = prompt("Kare notu (isteğe bağlı):", item.caption || "");
-          const trimmedSrc = nextSrc.trim();
-          const trimmedCaption = nextCaption !== null ? nextCaption.trim() : captionText;
-
-          if (trimmedSrc.startsWith("data:image/")) {
-            setAdminStatus("Drive'a yükleniyor...", false);
-            try {
-              const remoteData = await apiPostAction({
-                action: "upload",
-                target: "gallery",
-                dataUrl: trimmedSrc,
-                note: trimmedCaption
-              });
-              mediaState = normalizeRemoteData(remoteData);
-              saveMediaState(mediaState);
-              renderGallery();
-              setAdminStatus("Görsel Drive'a kaydedildi.", false);
-            } catch (err) {
-              setAdminStatus(err.message || "Görsel yüklenemedi.", true);
-            }
-            return;
-          }
-
-          item.src = trimmedSrc;
-          item.caption = trimmedCaption;
-          saveMediaState(mediaState);
-          renderGallery();
-          setAdminStatus("Görsel güncellendi.", false);
+          openPicker("replace", index);
         });
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "mini-btn del";
-        delBtn.textContent = "Sil";
+        delBtn.textContent = "SİL";
         delBtn.addEventListener("click", async (e) => {
           e.stopPropagation();
           setAdminStatus("Siliniyor...", false);
@@ -1270,81 +1275,40 @@
               mediaState = normalizeRemoteData(remoteData);
             } else {
               item.src = "";
-              item.caption = "";
             }
             saveMediaState(mediaState);
             renderGallery();
-            setAdminStatus("Görsel kaldırıldı.", false);
+            setAdminStatus("Silindi.", false);
           } catch (err) {
-            setAdminStatus(err.message || "Silme işlemi başarısız.", true);
+            setAdminStatus(err && err.message ? err.message : "Silinemedi.", true);
           }
         });
 
-        actions.appendChild(editBtn);
+        actions.appendChild(addSlotBtn);
         actions.appendChild(delBtn);
 
         frameWrap.appendChild(frame);
         frameWrap.appendChild(actions);
-
         card.appendChild(frameWrap);
-
-        if (captionText) {
-          const capEl = document.createElement("p");
-          capEl.className = "look-caption";
-          capEl.textContent = captionText;
-          card.appendChild(capEl);
-        }
-
         lookbook.appendChild(card);
 
         card.addEventListener("click", () => {
-          if (isAdmin) {
-            setAdminStatus("Düzenleme modundasınız; görseli değiştirmek veya silmek için üstteki butonları kullanın.", false);
-            return;
-          }
+          if (isAdmin) return;
           if (mediaEl.tagName === "IMG" && mediaEl.complete && mediaEl.naturalWidth > 0) {
             lightboxImg.src = mediaEl.src;
-            lightboxImg.alt = captionText || "SALOONA®";
-            lightboxCaption.textContent = captionText;
-            lightboxCaption.style.display = captionText ? "block" : "none";
+            lightboxImg.alt = "SALOONA®";
             lightbox.classList.add("open");
           }
         });
       });
     }
 
-    document.getElementById("heroChangeBtn").addEventListener("click", async () => {
-      const nextHero = prompt("Hero görseli dosya yolu veya URL girin:", mediaState.heroImage || "");
-      if (nextHero === null) return;
-      const trimmed = nextHero.trim();
-
-      if (trimmed.startsWith("data:image/")) {
-        setAdminStatus("Ana görsel Drive'a yükleniyor...", false);
-        try {
-          const remoteData = await apiPostAction({
-            action: "upload",
-            target: "hero",
-            dataUrl: trimmed,
-            note: "SALOONA®"
-          });
-          mediaState = normalizeRemoteData(remoteData);
-          saveMediaState(mediaState);
-          renderHero();
-          setAdminStatus("Ana görsel Drive'a kaydedildi.", false);
-        } catch (err) {
-          setAdminStatus(err.message || "Ana görsel yüklenemedi.", true);
-        }
-        return;
-      }
-
-      mediaState.heroImage = trimmed;
-      saveMediaState(mediaState);
-      renderHero();
-      setAdminStatus("Ana görsel güncellendi.", false);
+    document.getElementById("heroChangeBtn").addEventListener("click", () => {
+      openPicker("hero", -1);
     });
 
     document.getElementById("heroClearBtn").addEventListener("click", async () => {
-      setAdminStatus("Ana görsel kaldırılıyor...", false);
+      setAdminStatus("Siliniyor...", false);
       try {
         await apiPostAction({ action: "delete", clearHero: true });
       } catch {
@@ -1353,7 +1317,7 @@
       mediaState.heroImage = "";
       saveMediaState(mediaState);
       renderHero();
-      setAdminStatus("Ana görsel temizlendi.", false);
+      setAdminStatus("Silindi.", false);
     });
 
     function compressImageFile(file, maxWidth, quality) {
@@ -1363,7 +1327,7 @@
         reader.onload = () => {
           const dataUrl = String(reader.result || "");
           if (!dataUrl.startsWith("data:image/")) {
-            reject(new Error("Seçilen dosya desteklenen bir görsel formatında değil."));
+            reject(new Error("Desteklenmeyen dosya."));
             return;
           }
 
@@ -1372,14 +1336,14 @@
             if (dataUrl.length < 1800000) {
               resolve(dataUrl);
             } else {
-              reject(new Error("Bu görsel formatı tarayıcıda açılamadı; JPEG/PNG seçin veya URL girin."));
+              reject(new Error("Görsel açılamadı."));
             }
           };
           img.onload = () => {
             const w = img.naturalWidth || img.width;
             const h = img.naturalHeight || img.height;
             if (!w || !h) {
-              reject(new Error("Görsel boyutları okunamadı."));
+              reject(new Error("Boyut okunamadı."));
               return;
             }
             const scale = w > maxWidth ? maxWidth / w : 1;
@@ -1391,14 +1355,13 @@
             canvas.height = targetH;
             const ctx = canvas.getContext("2d");
             if (!ctx) {
-              reject(new Error("Görsel işleme alanı açılamadı."));
+              reject(new Error("Alan açılamadı."));
               return;
             }
             ctx.drawImage(img, 0, 0, targetW, targetH);
 
             try {
-              const compressed = canvas.toDataURL("image/jpeg", quality);
-              resolve(compressed);
+              resolve(canvas.toDataURL("image/jpeg", quality));
             } catch {
               resolve(dataUrl);
             }
@@ -1409,16 +1372,8 @@
       });
     }
 
-    let pendingFileDataUrl = "";
-    const pickFileBtn = document.getElementById("pickFileBtn");
-    const photoFileInput = document.getElementById("photoFileInput");
-    const photoSrcInput = document.getElementById("photoSrcInput");
-    const submitPhotoBtn = document.getElementById("submitPhotoBtn");
-
     pickFileBtn.addEventListener("click", () => {
-      setAdminStatus("", false);
-      photoFileInput.value = "";
-      photoFileInput.click();
+      openPicker("new", -1);
     });
 
     photoFileInput.addEventListener("change", async () => {
@@ -1426,78 +1381,24 @@
       if (!file) return;
 
       pendingFileDataUrl = "";
-      photoSrcInput.value = file.name;
-      submitPhotoBtn.disabled = true;
-      setAdminStatus("Görsel hazırlanıyor...", false);
+      pickFileBtn.disabled = true;
+      savePhotoBtn.disabled = true;
+      setAdminStatus("Hazırlanıyor...", false);
 
       try {
         pendingFileDataUrl = await compressImageFile(file, 1200, 0.82);
-        setAdminStatus(`"${file.name}" hazır. Ekle butonuna basabilirsiniz.`, false);
+        await savePendingImage();
       } catch (err) {
         pendingFileDataUrl = "";
         setAdminStatus(err && err.message ? err.message : "Görsel yüklenemedi.", true);
       } finally {
-        submitPhotoBtn.disabled = false;
-      }
-    });
-
-    photoSrcInput.addEventListener("input", () => {
-      pendingFileDataUrl = "";
-      setAdminStatus("", false);
-    });
-
-    document.getElementById("addPhotoForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const srcVal = pendingFileDataUrl || photoSrcInput.value.trim();
-      const captionVal = document.getElementById("photoTitleInput").value.trim();
-      if (!srcVal) {
-        setAdminStatus("Lütfen galeriden bir görsel seçin veya görsel yolu/URL yazın.", true);
-        return;
-      }
-
-      submitPhotoBtn.disabled = true;
-      pickFileBtn.disabled = true;
-      setAdminStatus("Görsel Google Drive'a yükleniyor...", false);
-
-      try {
-        if (srcVal.startsWith("data:image/")) {
-          const remoteData = await apiPostAction({
-            action: "upload",
-            target: "gallery",
-            dataUrl: srcVal,
-            note: captionVal
-          });
-          mediaState = normalizeRemoteData(remoteData);
-          saveMediaState(mediaState);
-        } else {
-          const emptySlotIndex = mediaState.gallery.findIndex((g) => !g.src);
-          if (emptySlotIndex !== -1) {
-            mediaState.gallery[emptySlotIndex].src = srcVal;
-            mediaState.gallery[emptySlotIndex].caption = captionVal;
-          } else {
-            mediaState.gallery.push({
-              id: "g_" + Date.now(),
-              src: srcVal,
-              caption: captionVal,
-              layoutClass: "look-extra"
-            });
-          }
-          saveMediaState(mediaState);
-        }
-
-        renderGallery();
-        setAdminStatus("Görsel eklendi ve tüm cihazlarla senkronize edildi.", false);
-
-        document.getElementById("photoTitleInput").value = "";
-        photoSrcInput.value = "";
-        photoFileInput.value = "";
-        pendingFileDataUrl = "";
-      } catch (err) {
-        setAdminStatus(err && err.message ? err.message : "Görsel yüklenirken hata oluştu.", true);
-      } finally {
-        submitPhotoBtn.disabled = false;
         pickFileBtn.disabled = false;
+        savePhotoBtn.disabled = false;
       }
+    });
+
+    savePhotoBtn.addEventListener("click", async () => {
+      await savePendingImage();
     });
 
     document.getElementById("resetDefaultBtn").addEventListener("click", () => {
@@ -1505,7 +1406,7 @@
       saveMediaState(mediaState);
       renderHero();
       renderGallery();
-      setAdminStatus("Yerel görünüm varsayılana döndürüldü.", false);
+      setAdminStatus("Sıfırlandı.", false);
     });
 
     const loginModal = document.getElementById("loginModal");
@@ -1542,7 +1443,7 @@
         syncAdminUI();
         loginModal.classList.remove("open");
         document.getElementById("vitrin").scrollIntoView({ behavior: "smooth" });
-        setAdminStatus("Galeriden Seç butonu ile telefonunuzdan görsel ekleyebilirsiniz.", false);
+        setAdminStatus("RESİM EKLE ile fotoğraf seçip KAYDET'e basabilirsiniz.", false);
       } else {
         loginErr.textContent = "Şifre hatalı.";
       }
@@ -1557,7 +1458,6 @@
     function closeLightbox() {
       lightbox.classList.remove("open");
       lightboxImg.src = "";
-      lightboxCaption.textContent = "";
     }
     document.getElementById("lightboxX").addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", (e) => {
@@ -1620,7 +1520,7 @@
           renderGallery();
         }
       } catch {
-        // Ağ veya ilk açılışta yerel önbellek/varsayılan düzen korunur
+        // Ağ veya ilk açılışta yerel önbellek korunur
       }
     }
 
