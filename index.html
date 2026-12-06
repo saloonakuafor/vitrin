@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SALOONA — Bayan Kuaförü &amp; Güzellik Salonu</title>
+  <title>SALOONA® — Bayan Kuaförü &amp; Güzellik Salonu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0a08;
-      --bg-elevated: #14110e;
-      --bg-surface: #1b1713;
-      --paper: #f7f2eb;
-      --ink: #f7f2eb;
-      --ink-muted: rgba(247, 242, 235, 0.68);
-      --ink-soft: rgba(247, 242, 235, 0.44);
-      --line: rgba(247, 242, 235, 0.12);
-      --line-gold: rgba(214, 175, 124, 0.36);
-      --gold: #d6af7c;
-      --gold-bright: #ebd0a8;
-      --rose-gold: #c9967e;
-      --danger: #e27c7c;
+      --bg: #f6f1ea;
+      --bg-warm: #ede4d8;
+      --espresso: #1c1410;
+      --espresso-soft: rgba(28, 20, 16, 0.72);
+      --espresso-muted: rgba(28, 20, 16, 0.5);
+      --line: rgba(28, 20, 16, 0.12);
+      --line-strong: rgba(28, 20, 16, 0.24);
+      --champagne: #b88b58;
+      --champagne-deep: #966b3c;
+      --blush: #d9b8a3;
+      --danger: #b84a4a;
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -41,19 +39,18 @@
     body {
       font-family: var(--sans);
       background:
-        radial-gradient(ellipse 80% 48% at 85% 6%, rgba(214, 175, 124, 0.095), transparent 65%),
-        radial-gradient(ellipse 65% 42% at 12% 52%, rgba(201, 150, 126, 0.055), transparent 72%),
-        radial-gradient(ellipse 55% 38% at 75% 92%, rgba(214, 175, 124, 0.05), transparent 68%),
+        radial-gradient(ellipse 85% 50% at 88% 4%, rgba(217, 184, 163, 0.36), transparent 62%),
+        radial-gradient(ellipse 65% 45% at 8% 58%, rgba(184, 139, 88, 0.14), transparent 68%),
         var(--bg);
-      color: var(--ink);
+      color: var(--espresso);
       line-height: 1.65;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     ::selection {
-      background: var(--gold);
-      color: #0c0a08;
+      background: var(--espresso);
+      color: var(--bg);
     }
 
     a {
@@ -75,14 +72,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 20px clamp(20px, 4.5vw, 64px);
-      background: linear-gradient(to bottom, rgba(12, 10, 8, 0.9), rgba(12, 10, 8, 0));
+      padding: 20px clamp(20px, 4.5vw, 68px);
+      background: linear-gradient(to bottom, rgba(246, 241, 234, 0.92), rgba(246, 241, 234, 0));
       transition: padding 0.4s var(--ease), background 0.4s var(--ease), border-color 0.4s var(--ease);
     }
 
     .topbar.scrolled {
-      padding: 14px clamp(20px, 4.5vw, 64px);
-      background: rgba(12, 10, 8, 0.88);
+      padding: 14px clamp(20px, 4.5vw, 68px);
+      background: rgba(246, 241, 234, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
@@ -97,99 +94,81 @@
     .wordmark-wrap {
       display: inline-flex;
       align-items: baseline;
-      gap: 4px;
+      gap: 3px;
     }
 
     .wordmark {
       font-family: var(--serif);
-      font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+      font-size: clamp(1.55rem, 2.3vw, 2.1rem);
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
+      color: var(--espresso);
       transition: color 0.3s var(--ease);
     }
 
     .wordmark:hover {
-      color: var(--gold-bright);
+      color: var(--champagne-deep);
     }
 
     .reg-mark {
       font-family: var(--sans);
       font-size: 0.68rem;
-      font-weight: 500;
-      color: var(--gold);
+      font-weight: 600;
+      color: var(--champagne-deep);
       line-height: 1;
       transform: translateY(-0.55em);
       user-select: none;
     }
 
     .brand-sub {
-      font-size: 0.64rem;
-      letter-spacing: 0.19em;
+      font-size: 0.63rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--espresso-soft);
     }
 
-    .nav-group {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    /* Üstteki Randevu Butonu Stili (Tüm Randevu Almak İçin Tıklayın Butonlarıyla Ortak) */
-    .pill-link {
+    /* Ortak Randevu Butonu */
+    .booking-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 11px 24px;
-      border: 1px solid var(--line-gold);
+      padding: 12px 26px;
       border-radius: 999px;
-      background: rgba(214, 175, 124, 0.06);
+      background: var(--espresso);
+      border: 1px solid var(--espresso);
+      color: var(--bg);
       font-size: 0.72rem;
+      font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--paper);
       transition: all 0.35s var(--ease);
+      box-shadow: 0 10px 24px rgba(28, 20, 16, 0.12);
     }
 
-    .pill-link .arrow {
+    .booking-btn .arrow {
       transition: transform 0.35s var(--ease);
+      color: var(--blush);
     }
 
-    .pill-link:hover {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #0c0a08;
-      box-shadow: 0 12px 30px rgba(214, 175, 124, 0.22);
+    .booking-btn:hover {
+      background: var(--champagne-deep);
+      border-color: var(--champagne-deep);
+      color: #fffaf4;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(150, 107, 60, 0.24);
     }
 
-    .pill-link:hover .arrow {
+    .booking-btn:hover .arrow {
+      color: #fffaf4;
       transform: translate(2px, -2px);
-    }
-
-    .burger {
-      display: none;
-      background: rgba(255, 250, 244, 0.03);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: border-color 0.25s ease, color 0.25s ease;
-    }
-
-    .burger:hover {
-      border-color: var(--gold);
-      color: var(--gold);
     }
 
     /* Görsel Kutuları ve Yer Tutucu */
     .frame {
       position: relative;
       overflow: hidden;
-      background: #181410;
+      background: linear-gradient(155deg, #e7dcd0, #d8c8b6);
       width: 100%;
       height: 100%;
     }
@@ -198,7 +177,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(12, 10, 8, 0.42), transparent 48%);
+      background: linear-gradient(to top, rgba(28, 20, 16, 0.28), transparent 45%);
       pointer-events: none;
     }
 
@@ -207,7 +186,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 1.15s var(--ease), filter 0.8s var(--ease);
+      transition: transform 1.15s var(--ease);
     }
 
     .frame:hover img {
@@ -225,24 +204,24 @@
       padding: 24px;
       text-align: center;
       background:
-        radial-gradient(circle at 50% 34%, rgba(214, 175, 124, 0.13), transparent 62%),
-        linear-gradient(160deg, rgba(255, 250, 244, 0.03), rgba(12, 10, 8, 0.72));
-      color: var(--ink-muted);
+        radial-gradient(circle at 50% 35%, rgba(184, 139, 88, 0.18), transparent 62%),
+        linear-gradient(160deg, rgba(255, 251, 246, 0.65), rgba(226, 214, 199, 0.72));
+      color: var(--espresso-soft);
     }
 
     .slot-empty span {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1.65rem;
-      color: var(--gold);
-      letter-spacing: 0.02em;
+      font-size: 1.75rem;
+      color: var(--espresso);
+      letter-spacing: 0.01em;
     }
 
     .slot-empty small {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--espresso-muted);
     }
 
     /* Hero */
@@ -250,62 +229,56 @@
       position: relative;
       min-height: 100svh;
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.08fr 0.92fr;
       align-items: center;
-      padding: 118px clamp(20px, 4.5vw, 64px) clamp(48px, 5vw, 76px);
-      gap: clamp(28px, 4.5vw, 76px);
+      padding: 122px clamp(20px, 4.5vw, 68px) clamp(52px, 5vw, 80px);
+      gap: clamp(32px, 5vw, 84px);
       border-bottom: 1px solid var(--line);
     }
 
     .hero-copy {
       z-index: 2;
-      padding-top: 14px;
     }
 
     .hero-title {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(3.9rem, 8.6vw, 8rem);
-      line-height: 0.93;
-      letter-spacing: -0.02em;
+      font-size: clamp(4.1rem, 8.8vw, 8.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      color: var(--espresso);
       margin-bottom: 30px;
     }
 
     .hero-title em {
       font-style: italic;
-      color: var(--gold);
+      color: var(--champagne-deep);
       font-weight: 400;
     }
 
     .hero-sub {
       max-width: 430px;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 300;
-      color: var(--ink-muted);
+      color: var(--espresso-soft);
       margin-bottom: 38px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
     }
 
     .hero-visual {
       height: min(78vh, 780px);
-      border-radius: 6px;
-      border: 1px solid var(--line-gold);
+      border-radius: 180px 180px 10px 10px;
+      border: 1px solid var(--line-strong);
       position: relative;
-      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      box-shadow: 0 34px 80px rgba(28, 20, 16, 0.16);
     }
 
-    /* Kayan Marka Şeridi */
+    /* Kayan Şerit */
     .marquee {
       border-bottom: 1px solid var(--line);
       padding: 18px 0;
       overflow: hidden;
-      background: linear-gradient(to right, rgba(214, 175, 124, 0.03), rgba(214, 175, 124, 0.07), rgba(214, 175, 124, 0.03));
+      background: var(--bg-warm);
     }
 
     .marquee-track {
@@ -319,9 +292,9 @@
     .marquee-track span {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1.32rem;
-      letter-spacing: 0.16em;
-      color: var(--ink-muted);
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      color: var(--espresso-soft);
       white-space: nowrap;
     }
 
@@ -329,8 +302,8 @@
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: var(--gold);
-      opacity: 0.7;
+      background: var(--champagne-deep);
+      opacity: 0.75;
       flex-shrink: 0;
     }
 
@@ -339,7 +312,7 @@
       to { transform: translateX(-50%); }
     }
 
-    /* Reveal Animasyonu */
+    /* Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -351,132 +324,100 @@
       transform: translateY(0);
     }
 
-    /* Hizmet & Yaklaşım Bölümü */
-    .manifesto {
-      display: grid;
-      grid-template-columns: 0.36fr 1fr;
-      gap: clamp(24px, 5vw, 84px);
-      padding: clamp(90px, 11vw, 156px) clamp(20px, 4.5vw, 64px);
+    /* Kadın Kuaförü Dokunuşları */
+    .craft {
+      padding: clamp(92px, 11vw, 156px) clamp(20px, 4.5vw, 68px);
       border-bottom: 1px solid var(--line);
-      align-items: start;
     }
 
-    .section-index {
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      position: sticky;
-      top: 108px;
-    }
-
-    .manifesto-statement {
+    .craft-statement {
+      max-width: 960px;
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(2.25rem, 4.4vw, 3.85rem);
-      line-height: 1.12;
+      font-size: clamp(2.35rem, 4.5vw, 4rem);
+      line-height: 1.1;
       letter-spacing: -0.015em;
-      margin-bottom: 42px;
+      color: var(--espresso);
+      margin-bottom: 54px;
     }
 
-    .manifesto-statement em {
+    .craft-statement em {
       font-style: italic;
-      color: var(--gold);
+      color: var(--champagne-deep);
     }
 
-    .manifesto-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      padding-top: 32px;
-      border-top: 1px solid var(--line);
-      color: var(--ink-muted);
-      font-size: 0.94rem;
-      font-weight: 300;
-    }
-
-    .pillars {
+    .craft-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 38px;
+      gap: 24px;
     }
 
-    .pillar-card {
-      padding: 24px 22px;
+    .craft-card {
+      padding: 32px 28px;
+      border-radius: 8px;
+      background: rgba(255, 251, 246, 0.72);
       border: 1px solid var(--line);
-      border-radius: 4px;
-      background: rgba(255, 250, 244, 0.02);
-      transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
     }
 
-    .pillar-card:hover {
-      border-color: var(--line-gold);
-      transform: translateY(-3px);
+    .craft-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--champagne);
+      box-shadow: 0 22px 46px rgba(28, 20, 16, 0.08);
     }
 
-    .pillar-card small {
-      display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
+    .craft-card h3 {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--espresso);
       margin-bottom: 10px;
     }
 
-    .pillar-card strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-      margin-bottom: 8px;
-      color: var(--ink);
-    }
-
-    .pillar-card p {
-      font-size: 0.85rem;
+    .craft-card p {
+      font-size: 0.92rem;
       font-weight: 300;
-      color: var(--ink-muted);
-      line-height: 1.55;
+      color: var(--espresso-soft);
     }
 
-    /* Editöryel Galeri */
-    .atelier {
-      padding: clamp(90px, 11vw, 152px) clamp(20px, 4.5vw, 64px);
+    /* Galeri */
+    .gallery-section {
+      padding: clamp(92px, 11vw, 152px) clamp(20px, 4.5vw, 68px);
       border-bottom: 1px solid var(--line);
     }
 
-    .atelier-head {
+    .gallery-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 28px;
-      margin-bottom: clamp(46px, 6vw, 78px);
+      margin-bottom: clamp(46px, 6vw, 76px);
     }
 
-    .atelier-head h2 {
+    .gallery-head h2 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+      font-size: clamp(2.6rem, 4.8vw, 4.3rem);
       line-height: 1;
+      color: var(--espresso);
     }
 
-    .atelier-head h2 em {
+    .gallery-head h2 em {
       font-style: italic;
-      color: var(--gold);
+      color: var(--champagne-deep);
     }
 
-    .atelier-head p {
+    .gallery-head p {
       max-width: 340px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 300;
-      color: var(--ink-muted);
+      color: var(--espresso-soft);
     }
 
     .lookbook {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: clamp(18px, 2.4vw, 32px);
+      gap: clamp(20px, 2.5vw, 34px);
     }
 
     .look {
@@ -489,62 +430,49 @@
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 4px;
+      border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--line);
       transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
     }
 
     .look:hover .frame-wrap {
-      border-color: var(--line-gold);
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
+      border-color: var(--champagne);
+      box-shadow: 0 24px 52px rgba(28, 20, 16, 0.14);
     }
 
     .look-1 .frame-wrap { aspect-ratio: 4 / 5; }
     .look-1 { grid-column: span 7; }
     .look-2 { grid-column: span 5; align-self: center; }
     .look-3 { grid-column: span 4; }
-    .look-4 { grid-column: span 4; margin-top: clamp(0px, 5vw, 68px); }
+    .look-4 { grid-column: span 4; margin-top: clamp(0px, 5vw, 64px); }
     .look-5 { grid-column: span 4; }
     .look-extra { grid-column: span 4; }
 
-    .look-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+    .look-title {
       margin-top: 14px;
       padding-bottom: 8px;
-      border-bottom: 1px solid rgba(247, 242, 235, 0.08);
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .look-meta strong {
+      border-bottom: 1px solid var(--line);
       font-family: var(--serif);
       font-style: italic;
-      font-weight: 400;
-      font-size: 1.14rem;
-      letter-spacing: 0.02em;
-      text-transform: none;
-      color: var(--ink);
+      font-size: 1.25rem;
+      color: var(--espresso);
       transition: color 0.3s var(--ease);
     }
 
-    .look:hover .look-meta strong {
-      color: var(--gold-bright);
+    .look:hover .look-title {
+      color: var(--champagne-deep);
     }
 
-    /* Düzenleme Modu Kontrolleri */
+    /* Düzenleme Paneli */
     .admin-bar {
       display: none;
       margin-bottom: 36px;
       padding: 24px 26px;
-      border: 1px solid var(--line-gold);
-      background: rgba(20, 17, 14, 0.92);
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 251, 246, 0.88);
       backdrop-filter: blur(12px);
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     body.admin-active .admin-bar {
@@ -566,7 +494,8 @@
       font-size: 0.72rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--champagne-deep);
+      font-weight: 600;
     }
 
     .admin-form {
@@ -579,25 +508,24 @@
     .admin-input {
       width: 100%;
       padding: 12px 15px;
-      background: #0c0a08;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      color: var(--ink);
+      background: #fffdf9;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      color: var(--espresso);
       font-size: 0.86rem;
-      transition: border-color 0.25s ease;
     }
 
     .admin-input:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--champagne-deep);
     }
 
     .admin-btn {
       padding: 11px 18px;
       border-radius: 999px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       background: transparent;
-      color: var(--ink);
+      color: var(--espresso);
       font-size: 0.72rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -606,20 +534,21 @@
     }
 
     .admin-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+      border-color: var(--espresso);
+      background: rgba(28, 20, 16, 0.05);
     }
 
     .admin-btn.primary {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #0c0a08;
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--bg);
       font-weight: 500;
     }
 
     .admin-btn.primary:hover {
-      background: var(--paper);
-      border-color: var(--paper);
+      background: var(--champagne-deep);
+      border-color: var(--champagne-deep);
+      color: #fffaf4;
     }
 
     .card-actions {
@@ -638,147 +567,132 @@
     .mini-btn {
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(247, 242, 235, 0.22);
-      background: rgba(12, 10, 8, 0.88);
-      backdrop-filter: blur(8px);
-      color: var(--ink);
+      border: 1px solid rgba(255, 250, 244, 0.35);
+      background: rgba(28, 20, 16, 0.88);
+      color: #fffaf4;
       font-size: 0.66rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
     .mini-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+      background: var(--champagne-deep);
+      border-color: var(--champagne-deep);
     }
 
     .mini-btn.del:hover {
+      background: var(--danger);
       border-color: var(--danger);
-      color: var(--danger);
     }
 
-    /* İletişim & Randevu */
+    /* İletişim */
     .contact {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1fr 1.05fr;
       gap: clamp(36px, 6vw, 96px);
-      padding: clamp(92px, 12vw, 158px) clamp(20px, 4.5vw, 64px);
-      align-items: start;
+      padding: clamp(92px, 12vw, 158px) clamp(20px, 4.5vw, 68px);
+      align-items: center;
     }
 
     .contact-lead {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      font-size: clamp(2.7rem, 5vw, 4.5rem);
       line-height: 1.02;
-      margin-bottom: 22px;
+      color: var(--espresso);
+      margin-bottom: 20px;
     }
 
     .contact-lead em {
       font-style: italic;
-      color: var(--gold);
+      color: var(--champagne-deep);
     }
 
     .contact-note {
       max-width: 410px;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 300;
-      color: var(--ink-muted);
+      color: var(--espresso-soft);
       margin-bottom: 34px;
     }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
     .info-panel {
-      background: rgba(255, 250, 244, 0.02);
+      background: rgba(255, 251, 246, 0.78);
       border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 10px 28px;
+      border-radius: 10px;
+      padding: 12px 30px;
+      box-shadow: 0 22px 54px rgba(28, 20, 16, 0.06);
     }
 
     .info-row {
       display: grid;
-      grid-template-columns: 142px 1fr;
+      grid-template-columns: 136px 1fr;
       gap: 18px;
       padding: 22px 0;
       border-bottom: 1px solid var(--line);
-      font-size: 0.92rem;
-      transition: border-color 0.3s ease;
+      font-size: 0.94rem;
     }
 
     .info-row:last-child {
       border-bottom: none;
     }
 
-    .info-row:hover {
-      border-bottom-color: var(--line-gold);
-    }
-
     .info-row dt {
       font-size: 0.7rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--champagne-deep);
+      font-weight: 600;
       padding-top: 2px;
     }
 
     .info-row dd {
-      color: var(--ink-muted);
+      color: var(--espresso-soft);
       font-weight: 300;
     }
 
     .info-row dd a {
-      color: var(--ink);
-      border-bottom: 1px solid var(--line-gold);
+      color: var(--espresso);
+      font-weight: 400;
+      border-bottom: 1px solid var(--line-strong);
       padding-bottom: 2px;
       transition: color 0.25s ease, border-color 0.25s ease;
     }
 
     .info-row dd a:hover {
-      color: var(--gold-bright);
-      border-bottom-color: var(--gold-bright);
+      color: var(--champagne-deep);
+      border-bottom-color: var(--champagne-deep);
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--line);
-      padding: 30px clamp(20px, 4.5vw, 64px);
+      padding: 30px clamp(20px, 4.5vw, 68px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      background: rgba(255, 250, 244, 0.015);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--espresso-soft);
+      background: var(--bg-warm);
     }
 
     .footer-brand-trigger {
       background: none;
       border: none;
       padding: 0;
-      color: var(--ink-muted);
-      font: inherit;
-      letter-spacing: 0.24em;
+      color: var(--espresso);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: color 0.25s ease;
     }
 
     .footer-brand-trigger:hover {
-      color: var(--gold);
-    }
-
-    .copyright-note {
-      color: var(--ink-muted);
-      font-weight: 300;
+      color: var(--champagne-deep);
     }
 
     /* Lightbox & Giriş Modalı */
@@ -786,7 +700,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(8, 7, 6, 0.92);
+      background: rgba(28, 20, 16, 0.88);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -802,9 +716,9 @@
       max-width: min(90vw, 940px);
       max-height: 86vh;
       object-fit: contain;
-      border-radius: 4px;
-      border: 1px solid var(--line-gold);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
+      border-radius: 6px;
+      border: 1px solid rgba(255, 250, 244, 0.25);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
     }
 
     .modal-x {
@@ -814,40 +728,35 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--line);
-      background: rgba(15, 12, 10, 0.88);
-      color: var(--ink);
+      border: 1px solid rgba(255, 250, 244, 0.25);
+      background: rgba(28, 20, 16, 0.88);
+      color: #fffaf4;
       font-size: 1rem;
       cursor: pointer;
-      transition: border-color 0.25s ease, color 0.25s ease;
-    }
-
-    .modal-x:hover {
-      border-color: var(--gold);
-      color: var(--gold);
     }
 
     .login-box {
       width: 100%;
       max-width: 390px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--line-gold);
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
       padding: 34px 30px;
-      border-radius: 6px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+      border-radius: 10px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
     }
 
     .login-box h3 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 2.1rem;
+      font-size: 2.2rem;
       letter-spacing: 0.04em;
+      color: var(--espresso);
       margin-bottom: 8px;
     }
 
     .login-box p {
       font-size: 0.85rem;
-      color: var(--ink-muted);
+      color: var(--espresso-soft);
       margin-bottom: 22px;
     }
 
@@ -863,16 +772,10 @@
     }
 
     /* Responsive */
-    @media (max-width: 1020px) {
-      .pillars {
-        grid-template-columns: 1fr;
-      }
-    }
-
     @media (max-width: 960px) {
       .hero,
-      .manifesto,
-      .contact {
+      .contact,
+      .craft-cards {
         grid-template-columns: 1fr;
       }
 
@@ -882,11 +785,8 @@
       }
 
       .hero-visual {
-        height: 60vh;
-      }
-
-      .section-index {
-        position: static;
+        height: 58vh;
+        border-radius: 130px 130px 10px 10px;
       }
 
       .look-1,
@@ -905,35 +805,19 @@
     }
 
     @media (max-width: 680px) {
-      .nav-group {
-        display: none;
-        position: fixed;
-        inset: 76px 0 auto 0;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-        padding: 24px 24px 32px;
-        background: rgba(12, 10, 8, 0.98);
-        backdrop-filter: blur(16px);
-        border-bottom: 1px solid var(--line);
+      .topbar {
+        padding: 16px 20px;
       }
 
-      .nav-group.open {
-        display: flex;
+      .booking-btn {
+        padding: 10px 18px;
+        font-size: 0.68rem;
       }
 
-      .burger {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .atelier-head,
-      .manifesto-grid,
+      .gallery-head,
       footer {
         flex-direction: column;
         align-items: flex-start;
-        grid-template-columns: 1fr;
       }
 
       .look-1,
@@ -963,28 +847,22 @@
       <span class="brand-sub">Bayan Kuaförü&amp;Güzellik Salonu</span>
     </div>
 
-    <nav class="nav-group" id="navGroup">
-      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="pill-link">
-        <span>Randevu Al</span>
-        <span class="arrow">↗</span>
-      </a>
-    </nav>
-
-    <button class="burger" id="burger" aria-label="Menü">☰</button>
+    <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="booking-btn">
+      <span>Randevu Al</span>
+      <span class="arrow">↗</span>
+    </a>
   </header>
 
   <section class="hero">
     <div class="hero-copy">
-      <h1 class="hero-title">Sade.<br /><em>Zamansız.</em><br />İmza.</h1>
+      <h1 class="hero-title">Işıltılı.<br /><em>Zarif.</em><br />Size Özel.</h1>
       <p class="hero-sub">
-        Gürültüden uzak, dingin ve seçkin bir kadın kuaförü deneyimi. Saç renginden kesim oranlarına, size özel rafine bir ritim.
+        Saç renginden kesim dengesine, fön formundan bakım ritüellerine kadar kendinizi en iyi hissedeceğiniz seçkin kadın kuaförü dünyası.
       </p>
-      <div class="hero-actions">
-        <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="pill-link">
-          <span>Randevu almak için tıklayın</span>
-          <span class="arrow">↗</span>
-        </a>
-      </div>
+      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="booking-btn">
+        <span>Randevu almak için tıklayın</span>
+        <span class="arrow">↗</span>
+      </a>
     </div>
 
     <div class="hero-visual" id="heroFrame">
@@ -997,59 +875,44 @@
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>SALOONA</span><i class="marquee-dot"></i>
-      <span>SESSİZ LÜKS</span><i class="marquee-dot"></i>
-      <span>KİŞİYE ÖZEL DÜNYA</span><i class="marquee-dot"></i>
-      <span>ESTETİK &amp; DURUŞ</span><i class="marquee-dot"></i>
-      <span>SALOONA</span><i class="marquee-dot"></i>
-      <span>SESSİZ LÜKS</span><i class="marquee-dot"></i>
-      <span>KİŞİYE ÖZEL DÜNYA</span><i class="marquee-dot"></i>
-      <span>ESTETİK &amp; DURUŞ</span><i class="marquee-dot"></i>
+      <span>SALOONA®</span><i class="marquee-dot"></i>
+      <span>RENK &amp; IŞILTILI TONLAR</span><i class="marquee-dot"></i>
+      <span>KESİM &amp; İPEKSİ DOKU</span><i class="marquee-dot"></i>
+      <span>BAYAN KUAFÖRÜ &amp; GÜZELLİK</span><i class="marquee-dot"></i>
+      <span>SALOONA®</span><i class="marquee-dot"></i>
+      <span>RENK &amp; IŞILTILI TONLAR</span><i class="marquee-dot"></i>
+      <span>KESİM &amp; İPEKSİ DOKU</span><i class="marquee-dot"></i>
+      <span>BAYAN KUAFÖRÜ &amp; GÜZELLİK</span><i class="marquee-dot"></i>
     </div>
   </div>
 
-  <section class="manifesto reveal" id="atmosfer">
-    <div class="section-index">01 / Atmosfer</div>
-    <div>
-      <p class="manifesto-statement">
-        İyi bir görünüm yüksek sesle değil, <em>doğru oranlarla</em> ve sakin bir özenle anlatılır.
-      </p>
-      <div class="manifesto-grid">
-        <p>
-          Saloona’da her ayrıntı aceleye gelmeyen bir ritimle kurgulandı. Sıcak ışık, yumuşak dokular ve alanın sessizliği ilk adımda kendini hissettirir.
-        </p>
-        <p>
-          Standart kalıplar yerine her misafirin yüz hatlarına, saç dokusuna ve ruh haline uyum sağlayan özgün bir yaklaşım benimsiyoruz.
-        </p>
-      </div>
+  <section class="craft reveal">
+    <p class="craft-statement">
+      Her kadının saç dokusuna, yüz çizgisine ve ruh haline göre şekillenen <em>doğal ve kusursuz</em> bir ışıltı.
+    </p>
 
-      <div class="pillars">
-        <div class="pillar-card">
-          <small>01 / Renk &amp; Işık</small>
-          <strong>Kişiye Özel Tonlar</strong>
-          <p>Saçın doğal derinliğini koruyan, güneş ve iç mekan ışığında yumuşak geçişler sunan renk çalışması.</p>
-        </div>
-        <div class="pillar-card">
-          <small>02 / Form &amp; Hareket</small>
-          <strong>Zamansız Kesim</strong>
-          <p>Günlük kullanımda kolay form alan, hareketle canlılaşan dengeli ve zarif silüetler.</p>
-        </div>
-        <div class="pillar-card">
-          <small>03 / Ritüel</small>
-          <strong>Sakin Bakım Alanı</strong>
-          <p>Kalabalık salon karmaşasından uzak, konfor ve mahremiyeti önceleyen özel atmosfer.</p>
-        </div>
-      </div>
+    <div class="craft-cards">
+      <article class="craft-card">
+        <h3>Renk &amp; Işıltı</h3>
+        <p>Saçın doğal derinliğini koruyan yumuşak geçişler, sıcak ve küllü tonlarla ışığı yakalayan renk dokunuşları.</p>
+      </article>
+      <article class="craft-card">
+        <h3>Kesim &amp; Şekillendirme</h3>
+        <p>Hareketli, dengeli ve gün boyu formunu koruyan kesimler; yumuşak dalgalar ve zarif fön bitişleri.</p>
+      </article>
+      <article class="craft-card">
+        <h3>Saç &amp; Güzellik Bakımı</h3>
+        <p>Saç tellerini besleyip canlandıran yoğun bakım ritüelleri ve sakin, özenli bir güzellik deneyimi.</p>
+      </article>
     </div>
   </section>
 
-  <section class="atelier reveal" id="vitrin">
-    <div class="atelier-head">
-      <h2>Seçili <em>Kareler</em></h2>
-      <p>Salondan ve dokulardan süzülen seçkiler. Büyütmek için görsele tıklayın.</p>
+  <section class="gallery-section reveal" id="vitrin">
+    <div class="gallery-head">
+      <h2>Salon <em>Seçkisi</em></h2>
+      <p>Saç dokularından, renk geçişlerinden ve salon atmosferinden kareler. Büyütmek için tıklayın.</p>
     </div>
 
-    <!-- SALOONA tetikleyicisiyle açılan düzenleme paneli -->
     <div class="admin-bar" id="adminBar">
       <div class="admin-bar-top">
         <span class="admin-badge">Düzenleme Modu Aktif</span>
@@ -1060,7 +923,7 @@
       </div>
 
       <form class="admin-form" id="addPhotoForm">
-        <input type="text" class="admin-input" id="photoTitleInput" placeholder="Kare adı (örn: Salon Işığı)" />
+        <input type="text" class="admin-input" id="photoTitleInput" placeholder="Kare adı (örn: Işıltılı Dalga)" />
         <input type="text" class="admin-input" id="photoSrcInput" placeholder="Görsel yolu veya URL (örn: images/kare.jpg)" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <label class="admin-btn" style="cursor:pointer;">
@@ -1075,21 +938,19 @@
     <div class="lookbook" id="lookbook"></div>
   </section>
 
-  <section class="contact reveal" id="iletisim">
+  <section class="contact reveal">
     <div>
       <h2 class="contact-lead">Size özel bir <em>zaman</em> ayıralım.</h2>
       <p class="contact-note">
-        Online randevu sistemimiz üzerinden uygun saati seçebilir veya telefon ve WhatsApp hattımızdan bize ulaşabilirsiniz.
+        Dilediğiniz gün ve saat için online randevu alabilir, telefon veya WhatsApp üzerinden kolayca iletişime geçebilirsiniz.
       </p>
-      <div class="cta-row">
-        <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="pill-link">
-          <span>Randevu almak için tıklayın</span>
-          <span class="arrow">↗</span>
-        </a>
-      </div>
+      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="booking-btn">
+        <span>Randevu almak için tıklayın</span>
+        <span class="arrow">↗</span>
+      </a>
     </div>
 
-    <dl class="info-panel info-rows">
+    <dl class="info-panel">
       <div class="info-row">
         <dt>Randevu</dt>
         <dd><a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer">Randevu almak için tıklayın ↗</a></dd>
@@ -1111,7 +972,7 @@
 
   <footer>
     <button type="button" class="footer-brand-trigger" data-saloona-trigger>SALOONA®</button>
-    <span class="copyright-note">Tüm hakları Saloon A® Bayan Kuaför’ü adına Murat Akbaş’a aittir.</span>
+    <span>Tüm hakları Saloon A® Bayan Kuaför’ü adına Murat Akbaş’a aittir.</span>
   </footer>
 
   <!-- Görsel Büyütme Penceresi -->
@@ -1123,7 +984,7 @@
   <!-- Yönetim Şifre Penceresi -->
   <div class="overlay-modal" id="loginModal" aria-hidden="true">
     <div class="login-box">
-      <h3>SALOONA</h3>
+      <h3>SALOONA®</h3>
       <p>Görsel eklemek veya silmek için şifreyi girin.</p>
       <form id="loginForm">
         <input type="password" class="admin-input" id="passInput" placeholder="Şifre" autocomplete="current-password" required />
@@ -1167,11 +1028,11 @@
     const DEFAULT_MEDIA = {
       heroImage: "",
       gallery: [
-        { id: "g1", src: "", no: "01", title: "Salon Atmosferi", layoutClass: "look-1" },
-        { id: "g2", src: "", no: "02", title: "Dokular & Işık", layoutClass: "look-2" },
-        { id: "g3", src: "", no: "03", title: "Kare I", layoutClass: "look-3" },
-        { id: "g4", src: "", no: "04", title: "Kare II", layoutClass: "look-4" },
-        { id: "g5", src: "", no: "05", title: "Kare III", layoutClass: "look-5" }
+        { id: "g1", src: "", title: "İpeksi Dalga & Işıltı", layoutClass: "look-1" },
+        { id: "g2", src: "", title: "Sıcak Ton Geçişleri", layoutClass: "look-2" },
+        { id: "g3", src: "", title: "Kesim & Form", layoutClass: "look-3" },
+        { id: "g4", src: "", title: "Bakım Ritüeli", layoutClass: "look-4" },
+        { id: "g5", src: "", title: "Salon Atmosferi", layoutClass: "look-5" }
       ]
     };
 
@@ -1208,7 +1069,7 @@
       if (!src || !src.trim()) {
         const empty = document.createElement("div");
         empty.className = "slot-empty";
-        empty.innerHTML = `<span>${label}</span><small>${sublabel || "Görsel Bekleniyor"}</small>`;
+        empty.innerHTML = `<span>${label}</span><small>${sublabel || "Salon Karesi"}</small>`;
         return empty;
       }
 
@@ -1233,7 +1094,7 @@
 
       const box = document.createElement("div");
       box.className = "frame";
-      box.appendChild(createFrameNode(mediaState.heroImage, "Saloona", "Baş Görsel"));
+      box.appendChild(createFrameNode(mediaState.heroImage, "Saloona®", "Bayan Kuaförü"));
       heroFrame.prepend(box);
     }
 
@@ -1245,8 +1106,8 @@
       lookbook.innerHTML = "";
 
       mediaState.gallery.forEach((item, idx) => {
-        const no = String(idx + 1).padStart(2, "0");
         const layoutClass = item.layoutClass || "look-extra";
+        const label = item.title || `Salon Karesi ${idx + 1}`;
 
         const card = document.createElement("article");
         card.className = `look ${layoutClass}`;
@@ -1256,7 +1117,7 @@
 
         const frame = document.createElement("div");
         frame.className = "frame";
-        const mediaEl = createFrameNode(item.src, item.title || `Kare ${no}`, `Kare ${no}`);
+        const mediaEl = createFrameNode(item.src, label, "Saloona®");
         frame.appendChild(mediaEl);
 
         const actions = document.createElement("div");
@@ -1296,19 +1157,19 @@
         frameWrap.appendChild(frame);
         frameWrap.appendChild(actions);
 
-        const meta = document.createElement("div");
-        meta.className = "look-meta";
-        meta.innerHTML = `<span>No. ${no}</span><strong>${item.title || `Kare ${no}`}</strong>`;
+        const titleEl = document.createElement("div");
+        titleEl.className = "look-title";
+        titleEl.textContent = label;
 
         card.appendChild(frameWrap);
-        card.appendChild(meta);
+        card.appendChild(titleEl);
         lookbook.appendChild(card);
 
         card.addEventListener("click", () => {
           if (isAdmin) return;
           if (mediaEl.tagName === "IMG" && mediaEl.complete && mediaEl.naturalWidth > 0) {
             lightboxImg.src = mediaEl.src;
-            lightboxImg.alt = item.title || "";
+            lightboxImg.alt = label;
             lightbox.classList.add("open");
           }
         });
@@ -1357,7 +1218,7 @@
       mediaState.gallery.push({
         id: "g_" + Date.now(),
         src: srcVal,
-        title: titleVal || `Kare ${String(mediaState.gallery.length + 1).padStart(2, "0")}`,
+        title: titleVal || `Salon Karesi ${mediaState.gallery.length + 1}`,
         layoutClass: "look-extra"
       });
 
@@ -1462,13 +1323,6 @@
     window.addEventListener("scroll", () => {
       topbar.classList.toggle("scrolled", window.scrollY > 32);
     });
-
-    const burger = document.getElementById("burger");
-    const navGroup = document.getElementById("navGroup");
-    burger.addEventListener("click", () => navGroup.classList.toggle("open"));
-    navGroup.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => navGroup.classList.remove("open"))
-    );
 
     const observer = new IntersectionObserver(
       (entries) => {
