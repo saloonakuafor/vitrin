@@ -435,17 +435,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
     }
 
-    .admin-badge {
+    .admin-exit-trigger {
+      background: none;
+      border: none;
+      padding: 0;
       font-size: 0.72rem;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--champagne-deep);
       font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .admin-exit-trigger:hover {
+      color: var(--espresso);
+      text-decoration: underline;
     }
 
     .admin-actions {
@@ -453,18 +460,6 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-    }
-
-    .admin-status {
-      margin-top: 12px;
-      font-size: 0.82rem;
-      color: var(--espresso-soft);
-      min-height: 18px;
-    }
-
-    .admin-status.err {
-      color: var(--danger);
-      font-weight: 500;
     }
 
     .admin-input {
@@ -909,16 +904,14 @@
   <section class="gallery-section reveal" id="vitrin">
     <div class="admin-bar" id="adminBar">
       <div class="admin-bar-top">
-        <span class="admin-badge">Düzenleme Modu</span>
+        <button type="button" class="admin-exit-trigger" id="exitModeBtn">Düzenleme Modu Aktif Çıkmak İçin Tıklayın</button>
         <div class="admin-actions">
           <button type="button" class="admin-btn" id="pickFileBtn">RESİM EKLE</button>
           <button type="button" class="admin-btn primary" id="savePhotoBtn">KAYDET</button>
           <button type="button" class="admin-btn" id="resetDefaultBtn">SIFIRLA</button>
-          <button type="button" class="admin-btn" id="logoutBtn">ÇIKIŞ</button>
           <input type="file" accept="image/*" id="photoFileInput" style="display:none;" />
         </div>
       </div>
-      <div class="admin-status" id="adminStatusMsg"></div>
     </div>
 
     <div class="lookbook" id="lookbook"></div>
@@ -1107,22 +1100,14 @@
       return json.data;
     }
 
-    const adminStatusMsg = document.getElementById("adminStatusMsg");
-    function setAdminStatus(msg, isError) {
-      if (!adminStatusMsg) return;
-      adminStatusMsg.textContent = msg || "";
-      adminStatusMsg.classList.toggle("err", Boolean(isError));
-    }
-
     let mediaState = loadMediaState();
     let isAdmin = sessionStorage.getItem("saloona_admin_auth") === "1";
     let pendingFileDataUrl = "";
-    let pendingTargetMode = "new"; // "new" | "hero" | "replace"
+    let pendingTargetMode = "new";
     let pendingReplaceIndex = -1;
 
     function syncAdminUI() {
       document.body.classList.toggle("admin-active", isAdmin);
-      if (!isAdmin) setAdminStatus("", false);
     }
 
     function createFrameNode(src) {
@@ -1168,20 +1153,15 @@
     function openPicker(mode, index) {
       pendingTargetMode = mode || "new";
       pendingReplaceIndex = typeof index === "number" ? index : -1;
-      setAdminStatus("", false);
       photoFileInput.value = "";
       photoFileInput.click();
     }
 
     async function savePendingImage() {
-      if (!pendingFileDataUrl) {
-        setAdminStatus("Önce RESİM EKLE ile galeriden bir fotoğraf seçin.", true);
-        return;
-      }
+      if (!pendingFileDataUrl) return;
 
       pickFileBtn.disabled = true;
       savePhotoBtn.disabled = true;
-      setAdminStatus("Kaydediliyor...", false);
 
       try {
         const target = pendingTargetMode === "hero" ? "hero" : "gallery";
@@ -1197,7 +1177,6 @@
           const uploadedItem = normalized.gallery[0];
           const rest = normalized.gallery.slice(1);
           if (pendingReplaceIndex < mediaState.gallery.length) {
-            const targetSlot = mediaState.gallery[pendingReplaceIndex];
             const updatedGallery = mediaState.gallery.map((g, idx) =>
               idx === pendingReplaceIndex
                 ? { id: uploadedItem.id, src: uploadedItem.src, layoutClass: g.layoutClass }
@@ -1220,9 +1199,8 @@
         pendingFileDataUrl = "";
         pendingTargetMode = "new";
         pendingReplaceIndex = -1;
-        setAdminStatus("Kaydedildi.", false);
-      } catch (err) {
-        setAdminStatus(err && err.message ? err.message : "Kaydedilemedi.", true);
+      } catch {
+        // Hata oluşursa sessizce geçer
       } finally {
         pickFileBtn.disabled = false;
         savePhotoBtn.disabled = false;
@@ -1265,7 +1243,6 @@
         delBtn.textContent = "SİL";
         delBtn.addEventListener("click", async (e) => {
           e.stopPropagation();
-          setAdminStatus("Siliniyor...", false);
           try {
             if (item.id && !String(item.id).startsWith("g")) {
               const remoteData = await apiPostAction({
@@ -1278,9 +1255,8 @@
             }
             saveMediaState(mediaState);
             renderGallery();
-            setAdminStatus("Silindi.", false);
-          } catch (err) {
-            setAdminStatus(err && err.message ? err.message : "Silinemedi.", true);
+          } catch {
+            // Hata oluşursa sessizce geçer
           }
         });
 
@@ -1308,7 +1284,6 @@
     });
 
     document.getElementById("heroClearBtn").addEventListener("click", async () => {
-      setAdminStatus("Siliniyor...", false);
       try {
         await apiPostAction({ action: "delete", clearHero: true });
       } catch {
@@ -1317,7 +1292,6 @@
       mediaState.heroImage = "";
       saveMediaState(mediaState);
       renderHero();
-      setAdminStatus("Silindi.", false);
     });
 
     function compressImageFile(file, maxWidth, quality) {
@@ -1383,14 +1357,12 @@
       pendingFileDataUrl = "";
       pickFileBtn.disabled = true;
       savePhotoBtn.disabled = true;
-      setAdminStatus("Hazırlanıyor...", false);
 
       try {
         pendingFileDataUrl = await compressImageFile(file, 1200, 0.82);
         await savePendingImage();
-      } catch (err) {
+      } catch {
         pendingFileDataUrl = "";
-        setAdminStatus(err && err.message ? err.message : "Görsel yüklenemedi.", true);
       } finally {
         pickFileBtn.disabled = false;
         savePhotoBtn.disabled = false;
@@ -1406,7 +1378,6 @@
       saveMediaState(mediaState);
       renderHero();
       renderGallery();
-      setAdminStatus("Sıfırlandı.", false);
     });
 
     const loginModal = document.getElementById("loginModal");
@@ -1443,13 +1414,12 @@
         syncAdminUI();
         loginModal.classList.remove("open");
         document.getElementById("vitrin").scrollIntoView({ behavior: "smooth" });
-        setAdminStatus("RESİM EKLE ile fotoğraf seçip KAYDET'e basabilirsiniz.", false);
       } else {
         loginErr.textContent = "Şifre hatalı.";
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    document.getElementById("exitModeBtn").addEventListener("click", () => {
       isAdmin = false;
       sessionStorage.removeItem("saloona_admin_auth");
       syncAdminUI();
