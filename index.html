@@ -153,22 +153,11 @@
       transition: border-color 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
     }
 
-    .header-cta .cta-arrow {
-      font-size: 0.78rem;
-      color: var(--champagne-deep);
-      transition: transform 0.35s var(--ease), color 0.35s var(--ease);
-    }
-
     .header-cta:hover {
       border-color: var(--champagne-deep);
       background: rgba(255, 251, 246, 0.96);
       color: var(--champagne-deep);
       transform: translateY(-1px);
-    }
-
-    .header-cta:hover .cta-arrow {
-      transform: translate(2px, -2px);
-      color: var(--champagne-deep);
     }
 
     .header-exit-btn {
@@ -614,34 +603,28 @@
     .info-row dd a.booking-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 18px;
+      gap: 7px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(255, 251, 246, 0.9);
       border: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: rgba(255, 251, 246, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--espresso);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      transition: all 0.35s var(--ease);
-    }
-
-    .info-row dd a.booking-pill .arrow {
-      color: var(--champagne-deep);
-      transition: transform 0.35s var(--ease);
+      transition: border-color 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
     }
 
     .info-row dd a.booking-pill:hover {
-      background: var(--espresso);
-      border-color: var(--espresso);
-      color: var(--bg);
+      border-color: var(--champagne-deep);
+      border-bottom-color: var(--champagne-deep);
+      background: rgba(255, 251, 246, 0.96);
+      color: var(--champagne-deep);
       transform: translateY(-1px);
-    }
-
-    .info-row dd a.booking-pill:hover .arrow {
-      color: var(--blush);
-      transform: translate(2px, -2px);
     }
 
     /* Footer */
@@ -833,7 +816,6 @@
     <div class="header-actions">
       <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="header-cta">
         <span>Randevu Al</span>
-        <span class="cta-arrow">?</span>
       </a>
       <button type="button" class="header-exit-btn" id="exitModeBtn">Çıkış</button>
     </div>
@@ -907,8 +889,7 @@
         <dt>Randevu Al</dt>
         <dd>
           <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="booking-pill">
-            <span>Randevu oluşturmak için tıklayın</span>
-            <span class="arrow">?</span>
+            <span>Randevu Oluşturmak İçin Tıklayın</span>
           </a>
         </dd>
       </div>
@@ -934,7 +915,7 @@
 
   <!-- Görsel Büyütme Penceresi -->
   <div class="overlay-modal lightbox" id="lightbox" aria-hidden="true">
-    <button type="button" class="modal-x" id="lightboxX" aria-label="Kapat">?</button>
+    <button type="button" class="modal-x" id="lightboxX" aria-label="Kapat">X</button>
     <div class="lightbox-inner">
       <img id="lightboxImg" src="" alt="" />
     </div>
@@ -1393,12 +1374,12 @@
         : "";
       const waHref = `https://wa.me/${waDigits}${waQuery}`;
       document.getElementById("whatsappText").innerHTML =
-        `<a href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp ?</a>`;
+        `<a href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`;
     }
 
     if (SALOONA_INFO.address) {
       document.getElementById("addressText").innerHTML =
-        `${SALOONA_INFO.address} — <a href="${SALOONA_INFO.mapsUrl}" target="_blank" rel="noopener noreferrer">Haritada Aç ?</a>`;
+        `${SALOONA_INFO.address} — <a href="${SALOONA_INFO.mapsUrl}" target="_blank" rel="noopener noreferrer">Haritada Aç</a>`;
     }
 
     const topbar = document.getElementById("topbar");
