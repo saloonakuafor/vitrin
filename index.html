@@ -603,28 +603,19 @@
       color: var(--ink-muted);
     }
 
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .login-link {
+    .footer-brand-trigger {
       background: none;
       border: none;
-      color: var(--ink-muted);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
       cursor: pointer;
-      padding: 4px 0;
-      border-bottom: 1px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .login-link:hover {
+    .footer-brand-trigger:hover {
       color: var(--gold);
-      border-bottom-color: var(--gold);
     }
 
     /* Lightbox & Giriş Modalı */
@@ -783,7 +774,7 @@
 <body>
 
   <header class="topbar" id="topbar">
-    <a href="#" class="wordmark">Saloona</a>
+    <a href="#" class="wordmark" data-saloona-trigger>Saloona</a>
 
     <nav class="nav-group" id="navGroup">
       <a href="#atmosfer" class="nav-item">Atmosfer</a>
@@ -849,7 +840,7 @@
       <p>Salondan ve dokulardan süzülen seçkiler. Büyütmek için görsele tıklayın.</p>
     </div>
 
-    <!-- Giriş Yapıldığında Açılan Düzenleme Paneli -->
+    <!-- SALOONA tetikleyicisiyle açılan düzenleme paneli -->
     <div class="admin-bar" id="adminBar">
       <div class="admin-bar-top">
         <span class="admin-badge">Düzenleme Modu Aktif</span>
@@ -889,11 +880,11 @@
       </div>
       <div class="info-row">
         <dt>Telefon</dt>
-        <dd id="phoneText">+90 (000) 000 00 00</dd>
+        <dd id="phoneText"></dd>
       </div>
       <div class="info-row">
         <dt>Konum</dt>
-        <dd id="addressText">Adres bilgisi — <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">Harita</a></dd>
+        <dd id="addressText"></dd>
       </div>
       <div class="info-row">
         <dt>Saatler</dt>
@@ -902,13 +893,9 @@
     </dl>
   </section>
 
-  <!-- En Alt Kısım: Giriş Butonu Burada -->
   <footer>
-    <span>SALOONA</span>
-    <div class="footer-right">
-      <span>© <span id="yr"></span></span>
-      <button type="button" class="login-link" id="openLoginBtn">Giriş</button>
-    </div>
+    <button type="button" class="footer-brand-trigger" data-saloona-trigger>SALOONA</button>
+    <span>© <span id="yr"></span></span>
   </footer>
 
   <!-- Görsel Büyütme Penceresi -->
@@ -917,17 +904,17 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <!-- Yönetim Giriş Penceresi -->
+  <!-- Yönetim Şifre Penceresi -->
   <div class="overlay-modal" id="loginModal" aria-hidden="true">
     <div class="login-box">
-      <h3>Giriş</h3>
+      <h3>SALOONA</h3>
       <p>Görsel eklemek veya silmek için şifreyi girin.</p>
       <form id="loginForm">
         <input type="password" class="admin-input" id="passInput" placeholder="Şifre" autocomplete="current-password" required />
         <div class="login-err" id="loginErr"></div>
         <div style="display:flex; gap:10px; justify-content:flex-end;">
           <button type="button" class="admin-btn" id="cancelLoginBtn">İptal</button>
-          <button type="submit" class="admin-btn primary">Giriş Yap</button>
+          <button type="submit" class="admin-btn primary">Onayla</button>
         </div>
       </form>
     </div>
@@ -937,14 +924,14 @@
     // =========================================================================
     // AYARLAR
     // =========================================================================
-    const ADMIN_PASS = "saloona2026"; // İstediğin şifreyle değiştir
-    const STORAGE_KEY = "saloona_media_v1";
+    const ADMIN_PASS = "2973";
+    const STORAGE_KEY = "saloona_media_v2";
 
     const SALOONA_INFO = {
-      phone: "",
-      address: "",
-      mapsUrl: "https://maps.google.com",
-      hours: ""
+      phone: "05302523688",
+      address: "Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Esentepe,+Egitimciler+Cd.+No:44+Tepebasi+Eskisehir",
+      hours: "Hafta içi & Hafta sonu"
     };
 
     const DEFAULT_MEDIA = {
@@ -985,7 +972,6 @@
 
     function syncAdminUI() {
       document.body.classList.toggle("admin-active", isAdmin);
-      document.getElementById("openLoginBtn").textContent = isAdmin ? "Düzenleniyor" : "Giriş";
     }
 
     function createFrameNode(src, label, sublabel) {
@@ -1163,20 +1149,23 @@
       renderGallery();
     });
 
-    // Giriş / Çıkış işlemleri
+    // SALOONA yazısına tıklayınca şifre ekranını aç
     const loginModal = document.getElementById("loginModal");
     const passInput = document.getElementById("passInput");
     const loginErr = document.getElementById("loginErr");
 
-    document.getElementById("openLoginBtn").addEventListener("click", () => {
-      if (isAdmin) {
-        document.getElementById("vitrin").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-      loginErr.textContent = "";
-      passInput.value = "";
-      loginModal.classList.add("open");
-      setTimeout(() => passInput.focus(), 50);
+    document.querySelectorAll("[data-saloona-trigger]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (isAdmin) {
+          document.getElementById("vitrin").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        loginErr.textContent = "";
+        passInput.value = "";
+        loginModal.classList.add("open");
+        setTimeout(() => passInput.focus(), 50);
+      });
     });
 
     document.getElementById("cancelLoginBtn").addEventListener("click", () => {
@@ -1189,7 +1178,7 @@
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (passInput.value === ADMIN_PASS) {
+      if (passInput.value.trim() === ADMIN_PASS) {
         isAdmin = true;
         sessionStorage.setItem("saloona_admin_auth", "1");
         syncAdminUI();
