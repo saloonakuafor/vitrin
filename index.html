@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SALOONA — Haute Coiffure &amp; Private Atelier</title>
+  <title>SALOONA — Bayan Kuaförü&amp;Güzellik Salonu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -69,67 +69,37 @@
       position: fixed;
       inset: 0 0 auto 0;
       z-index: 60;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
-      padding: 22px clamp(20px, 4.5vw, 64px);
+      justify-content: space-between;
+      padding: 20px clamp(20px, 4.5vw, 64px);
       background: linear-gradient(to bottom, rgba(9, 8, 7, 0.88), rgba(9, 8, 7, 0));
       transition: all 0.45s var(--ease);
     }
 
     .header.scrolled {
       padding: 15px clamp(20px, 4.5vw, 64px);
-      background: rgba(9, 8, 7, 0.86);
+      background: rgba(9, 8, 7, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--hairline);
     }
 
-    .nav-left {
+    .brand-stack {
       display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-link {
-      position: relative;
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--silk-muted);
-      transition: color 0.35s var(--ease);
-    }
-
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -5px;
-      width: 100%;
-      height: 1px;
-      background: var(--champagne);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.35s var(--ease);
-    }
-
-    .nav-link:hover {
-      color: var(--silk);
-    }
-
-    .nav-link:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
     }
 
     .brand-mark {
       font-family: var(--serif);
       font-size: clamp(1.6rem, 2.4vw, 2.15rem);
       font-weight: 500;
-      letter-spacing: 0.34em;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
-      text-align: center;
       color: var(--silk);
+      line-height: 1.05;
       transition: color 0.35s var(--ease);
     }
 
@@ -137,11 +107,18 @@
       color: var(--champagne-light);
     }
 
-    .nav-right {
+    .brand-sub {
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      line-height: 1.3;
+    }
+
+    .header-actions {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 14px;
+      gap: 12px;
     }
 
     .btn-gold {
@@ -174,18 +151,6 @@
       transform: translate(2px, -2px);
     }
 
-    .burger {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.02);
-      color: var(--silk);
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
     /* Sinematik Hero Sahnesi */
     .stage-hero {
       position: relative;
@@ -193,14 +158,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 124px clamp(20px, 4.5vw, 64px) clamp(36px, 4vw, 56px);
+      padding: 132px clamp(20px, 4.5vw, 64px) clamp(36px, 4vw, 56px);
       border-bottom: 1px solid var(--hairline);
       overflow: hidden;
     }
 
     .hero-halo {
       position: absolute;
-      top: 14%;
+      top: 15%;
       right: 8%;
       width: min(46vw, 560px);
       aspect-ratio: 4 / 5;
@@ -847,58 +812,12 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--hairline);
-      padding: 30px clamp(20px, 4.5vw, 64px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--silk-faint);
-    }
-
-    .footer-trigger {
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--silk-muted);
-      font: inherit;
-      letter-spacing: 0.28em;
-      text-transform: inherit;
-      cursor: pointer;
-    }
-
-    .footer-trigger:hover {
-      color: var(--champagne);
-    }
-
-    /* Sabit WhatsApp Butonu */
-    .floating-wa {
-      position: fixed;
-      right: clamp(18px, 3vw, 34px);
-      bottom: clamp(18px, 3vw, 34px);
-      z-index: 55;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      background: rgba(18, 15, 12, 0.92);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--hairline-gold);
+      padding: 28px clamp(20px, 4.5vw, 64px);
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
       color: var(--champagne-light);
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
-      transition: all 0.35s var(--ease);
-    }
-
-    .floating-wa:hover {
-      background: var(--champagne);
-      color: var(--obsidian);
-      transform: translateY(-3px);
+      background: rgba(18, 15, 12, 0.92);
     }
 
     /* Modallar */
@@ -993,50 +912,27 @@
 
     @media (max-width: 820px) {
       .header {
-        grid-template-columns: auto 1fr auto;
+        padding: 16px clamp(16px, 4vw, 24px);
+        gap: 12px;
       }
 
-      .nav-left,
-      .nav-right {
-        display: none;
+      .brand-mark {
+        letter-spacing: 0.22em;
       }
 
-      .header.mobile-open .nav-left,
-      .header.mobile-open .nav-right {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        position: fixed;
-        left: 0;
-        right: 0;
-        background: rgba(9, 8, 7, 0.98);
-        backdrop-filter: blur(18px);
-        padding: 20px 24px;
-        z-index: 59;
+      .brand-sub {
+        letter-spacing: 0.12em;
+        font-size: 0.58rem;
       }
 
-      .header.mobile-open .nav-left {
-        top: 72px;
-        gap: 18px;
-        border-bottom: 1px solid rgba(248, 244, 238, 0.06);
-      }
-
-      .header.mobile-open .nav-right {
-        top: 196px;
-        justify-content: flex-start;
-        border-bottom: 1px solid var(--hairline);
-        padding-bottom: 28px;
-      }
-
-      .burger {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+      .btn-gold {
+        padding: 9px 16px;
+        font-size: 0.64rem;
+        letter-spacing: 0.14em;
       }
 
       .hero-bottom,
-      .section-head,
-      footer {
+      .section-head {
         grid-template-columns: 1fr;
         flex-direction: column;
         align-items: flex-start;
@@ -1062,28 +958,22 @@
 <body>
 
   <header class="header" id="header">
-    <nav class="nav-left" id="navLeft">
-      <a href="#rituller" class="nav-link">Ritüeller</a>
-      <a href="#vitrin" class="nav-link">Vitrin</a>
-      <a href="#iletisim" class="nav-link">İletişim</a>
-    </nav>
+    <div class="brand-stack">
+      <a href="#" class="brand-mark" data-saloona-trigger>Saloona</a>
+      <span class="brand-sub">Bayan Kuaförü&amp;Güzellik Salonu</span>
+    </div>
 
-    <a href="#" class="brand-mark" data-saloona-trigger>Saloona</a>
-
-    <div class="nav-right" id="navRight">
-      <a id="headerWaLink" href="#" target="_blank" rel="noopener noreferrer" class="nav-link">WhatsApp</a>
+    <div class="header-actions">
       <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="btn-gold">
         <span>Randevu Al</span>
         <span class="arrow">↗</span>
       </a>
     </div>
-
-    <button class="burger" id="burger" aria-label="Menü">☰</button>
   </header>
 
   <section class="stage-hero">
     <div class="hero-top-meta">
-      <span>Saloona Haute Coiffure</span>
+      <span>Bayan Kuaförü&amp;Güzellik Salonu</span>
       <span>Tepebaşı · Eskişehir</span>
     </div>
 
@@ -1111,10 +1001,6 @@
           <span>Randevu Al</span>
           <span>↗</span>
         </a>
-        <a id="heroWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">
-          <span>WhatsApp Hattı</span>
-          <span class="arrow">↗</span>
-        </a>
       </div>
     </div>
   </section>
@@ -1133,16 +1019,6 @@
   </div>
 
   <section class="rituals-section reveal" id="rituller">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">01 / Seçkin Yaklaşım</span>
-        <h2 class="section-title">Atölye <em>Ritüelleri</em></h2>
-      </div>
-      <p class="section-sub">
-        Her ziyaret, saç dokusunu ve yüz oranlarını dinleyen sakin bir ön görüşmeyle başlar. Detayları incelemek için seçin.
-      </p>
-    </div>
-
     <div class="ritual-layout">
       <div class="ritual-list" id="ritualList"></div>
 
@@ -1153,12 +1029,8 @@
         <div class="ritual-highlights" id="ritualHighlights"></div>
         <div class="ritual-actions">
           <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="btn-silk">
-            <span>Randevu Al</span>
+            <span>Randevu almak için tıklayın</span>
             <span>↗</span>
-          </a>
-          <a id="ritualWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">
-            <span>Bu Konuda WhatsApp</span>
-            <span class="arrow">↗</span>
           </a>
         </div>
       </div>
@@ -1208,16 +1080,12 @@
         <span class="eyebrow">03 / Randevu &amp; Konum</span>
         <h2 class="contact-headline">Size özel bir <em>zaman</em> ayıralım.</h2>
         <p class="contact-copy">
-          Randevunuzu doğrudan çevrimiçi sistemden oluşturabilir, WhatsApp üzerinden hızlı bilgi alabilir veya Eskişehir Tepebaşı’ndaki salonumuzu ziyaret edebilirsiniz.
+          Randevunuzu doğrudan çevrimiçi sistemden oluşturabilir veya Eskişehir Tepebaşı’ndaki salonumuzu ziyaret edebilirsiniz.
         </p>
         <div class="contact-buttons">
           <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="btn-silk">
-            <span>Randevu Al</span>
+            <span>Randevu almak için tıklayın</span>
             <span>↗</span>
-          </a>
-          <a id="contactWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">
-            <span>WhatsApp ile Yaz</span>
-            <span class="arrow">↗</span>
           </a>
         </div>
       </div>
@@ -1225,7 +1093,7 @@
       <dl class="atelier-card">
         <div class="info-row">
           <dt>Randevu</dt>
-          <dd><a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer">randevu.saloona.com.tr — Randevu Al ↗</a></dd>
+          <dd><a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer">Randevu almak için tıklayın</a></dd>
         </div>
         <div class="info-row">
           <dt>Telefon</dt>
@@ -1239,23 +1107,13 @@
           <dt>Konum</dt>
           <dd id="addressText"></dd>
         </div>
-        <div class="info-row">
-          <dt>Saatler</dt>
-          <dd id="hoursText"></dd>
-        </div>
       </dl>
     </div>
   </section>
 
   <footer>
-    <button type="button" class="footer-trigger" data-saloona-trigger>SALOONA</button>
-    <span>© <span id="yr"></span> SALOONA — ESKİŞEHİR</span>
+    Tüm hakları Saloon A® Bayan Kuaför’ü adına Murat Akbaş’a aittir.
   </footer>
-
-  <a id="floatingWa" href="#" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="WhatsApp İletişim">
-    <span>💬</span>
-    <span class="wa-label">WhatsApp</span>
-  </a>
 
   <!-- Görsel Büyütme -->
   <div class="overlay-modal lightbox" id="lightbox" aria-hidden="true">
@@ -1289,8 +1147,7 @@
       defaultWhatsappMessage: "Merhaba Saloona, randevu ve bilgi almak istiyorum.",
       bookingUrl: "https://randevu.saloona.com.tr/",
       address: "Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Esentepe,+Egitimciler+Cd.+No:44+Tepebasi+Eskisehir",
-      hours: "Hafta içi & Hafta sonu"
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Esentepe,+Egitimciler+Cd.+No:44+Tepebasi+Eskisehir"
     };
 
     const RITUALS = [
@@ -1302,8 +1159,7 @@
         kicker: "Renk Mimarisi",
         title: "Işıkla Yansıyan Doğal Derinlik",
         desc: "Cilt alt tonunuza ve saç sağlığınıza uyumlu, sert geçişlerden uzak, zamanla zarifçe yumuşayan özel renk ve ışıltı uygulamaları.",
-        highlights: ["Cilt Tonu Analizi", "Doku Koruyucu Formül", "Yumuşak Geçiş"],
-        waMessage: "Merhaba Saloona, Renk & Işık uygulamaları hakkında bilgi ve randevu almak istiyorum."
+        highlights: ["Cilt Tonu Analizi", "Doku Koruyucu Formül", "Yumuşak Geçiş"]
       },
       {
         id: "cut",
@@ -1313,8 +1169,7 @@
         kicker: "Couture Kesim",
         title: "Hareketle Canlanan Oranlar",
         desc: "Yüz hatlarını vurgulayan, saçın doğal düşüşünü destekleyen ve günlük fön/şekillendirmede zahmetsiz form tutan kesimler.",
-        highlights: ["Yüz Hattı Dengesi", "Doğal Düşüş", "Kolay Form"],
-        waMessage: "Merhaba Saloona, Kesim & Form seansı hakkında bilgi ve randevu almak istiyorum."
+        highlights: ["Yüz Hattı Dengesi", "Doğal Düşüş", "Kolay Form"]
       },
       {
         id: "care",
@@ -1324,8 +1179,7 @@
         kicker: "Atölye Bakımı",
         title: "Sessiz ve Yoğun Bir İyileşme",
         desc: "Yıpranmış veya kuruluk yaşayan saç tellerine esneklik, parlaklık ve kadifemsi yumuşaklık kazandıran özel bakım ritüelleri.",
-        highlights: ["Nem & Elastikiyet", "Ayna Parlaklığı", "Sakin Alan"],
-        waMessage: "Merhaba Saloona, saç bakım ritüelleri hakkında bilgi ve randevu almak istiyorum."
+        highlights: ["Nem & Elastikiyet", "Ayna Parlaklığı", "Sakin Alan"]
       },
       {
         id: "bridal",
@@ -1335,8 +1189,7 @@
         kicker: "Özel Davet",
         title: "Unutulmaz Anlar İçin Kusursuz Duruş",
         desc: "Davet, çekim veya özel günlerinizde kıyafet ve mekan atmosferiyle uyumlu, gün boyu formunu koruyan rafine saç tasarımları.",
-        highlights: ["Özel Prova Seçeneği", "Gün Boyu Kalıcılık", "Birebir İlgi"],
-        waMessage: "Merhaba Saloona, özel gün saç hazırlığı hakkında bilgi ve randevu almak istiyorum."
+        highlights: ["Özel Prova Seçeneği", "Gün Boyu Kalıcılık", "Birebir İlgi"]
       }
     ];
 
@@ -1367,7 +1220,6 @@
     const ritualTitleEl = document.getElementById("ritualTitle");
     const ritualDescEl = document.getElementById("ritualDesc");
     const ritualHighlightsEl = document.getElementById("ritualHighlights");
-    const ritualWaBtnEl = document.getElementById("ritualWaBtn");
 
     function selectRitual(index) {
       const item = RITUALS[index] || RITUALS[0];
@@ -1380,7 +1232,6 @@
       ritualHighlightsEl.innerHTML = item.highlights
         .map((h) => `<span class="ritual-chip">${h}</span>`)
         .join("");
-      ritualWaBtnEl.href = buildWhatsAppUrl(item.waMessage);
     }
 
     RITUALS.forEach((item, idx) => {
@@ -1682,30 +1533,17 @@
     }
     if (SALOONA_INFO.whatsapp) {
       document.getElementById("whatsappText").innerHTML =
-        `<a href="${mainWaUrl}" target="_blank" rel="noopener noreferrer">${formatDisplayPhone(SALOONA_INFO.whatsapp)} — WhatsApp ↗</a>`;
-      document.getElementById("headerWaLink").href = mainWaUrl;
-      document.getElementById("heroWaLink").href = mainWaUrl;
-      document.getElementById("contactWaBtn").href = mainWaUrl;
-      document.getElementById("floatingWa").href = mainWaUrl;
+        `<a href="${mainWaUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`;
     }
     if (SALOONA_INFO.address) {
       document.getElementById("addressText").innerHTML =
         `${SALOONA_INFO.address} — <a href="${SALOONA_INFO.mapsUrl}" target="_blank" rel="noopener noreferrer">Haritada Aç ↗</a>`;
-    }
-    if (SALOONA_INFO.hours) {
-      document.getElementById("hoursText").textContent = SALOONA_INFO.hours;
     }
 
     const header = document.getElementById("header");
     window.addEventListener("scroll", () => {
       header.classList.toggle("scrolled", window.scrollY > 32);
     });
-
-    const burger = document.getElementById("burger");
-    burger.addEventListener("click", () => header.classList.toggle("mobile-open"));
-    header.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => header.classList.remove("mobile-open"))
-    );
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1719,8 +1557,6 @@
       { threshold: 0.12 }
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    document.getElementById("yr").textContent = new Date().getFullYear();
 
     syncAdminUI();
     renderHero();
