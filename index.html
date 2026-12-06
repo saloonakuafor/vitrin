@@ -70,7 +70,7 @@
       right: 0;
       z-index: 60;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       padding: 20px clamp(20px, 4.5vw, 68px);
       background: linear-gradient(to bottom, rgba(246, 241, 234, 0.92), rgba(246, 241, 234, 0));
@@ -128,6 +128,13 @@
       color: var(--espresso-soft);
     }
 
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
     .header-cta {
       display: inline-flex;
       align-items: center;
@@ -162,6 +169,32 @@
     .header-cta:hover .cta-arrow {
       transform: translate(2px, -2px);
       color: var(--champagne-deep);
+    }
+
+    .header-exit-btn {
+      display: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(28, 20, 16, 0.88);
+      color: #fffaf4;
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .header-exit-btn:hover {
+      background: var(--champagne-deep);
+      border-color: var(--champagne-deep);
+    }
+
+    body.admin-active .header-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Görsel Kutuları ve Yer Tutucu */
@@ -413,54 +446,6 @@
     .look-4 { grid-column: span 4; margin-top: clamp(0px, 5vw, 64px); }
     .look-5 { grid-column: span 4; }
     .look-extra { grid-column: span 4; }
-
-    /* Düzenleme Paneli */
-    .admin-bar {
-      display: none;
-      margin-bottom: 36px;
-      padding: 24px 26px;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 251, 246, 0.88);
-      backdrop-filter: blur(12px);
-      border-radius: 8px;
-    }
-
-    body.admin-active .admin-bar {
-      display: block;
-    }
-
-    .admin-bar-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .admin-exit-trigger {
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--champagne-deep);
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .admin-exit-trigger:hover {
-      color: var(--espresso);
-      text-decoration: underline;
-    }
-
-    .admin-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
 
     .admin-input {
       width: 100%;
@@ -845,10 +830,13 @@
       <span class="brand-sub">Bayan Kuaförü &amp; Güzellik Salonu</span>
     </div>
 
-    <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="header-cta">
-      <span>Randevu Al</span>
-      <span class="cta-arrow">?</span>
-    </a>
+    <div class="header-actions">
+      <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="header-cta">
+        <span>Randevu Al</span>
+        <span class="cta-arrow">?</span>
+      </a>
+      <button type="button" class="header-exit-btn" id="exitModeBtn">Çıkış</button>
+    </div>
   </header>
 
   <section class="hero">
@@ -902,18 +890,7 @@
   </section>
 
   <section class="gallery-section reveal" id="vitrin">
-    <div class="admin-bar" id="adminBar">
-      <div class="admin-bar-top">
-        <button type="button" class="admin-exit-trigger" id="exitModeBtn">Düzenleme Modu Aktif Çıkmak İçin Tıklayın</button>
-        <div class="admin-actions">
-          <button type="button" class="admin-btn" id="pickFileBtn">RESİM EKLE</button>
-          <button type="button" class="admin-btn primary" id="savePhotoBtn">KAYDET</button>
-          <button type="button" class="admin-btn" id="resetDefaultBtn">SIFIRLA</button>
-          <input type="file" accept="image/*" id="photoFileInput" style="display:none;" />
-        </div>
-      </div>
-    </div>
-
+    <input type="file" accept="image/*" id="photoFileInput" style="display:none;" />
     <div class="lookbook" id="lookbook"></div>
   </section>
 
@@ -1102,7 +1079,6 @@
 
     let mediaState = loadMediaState();
     let isAdmin = sessionStorage.getItem("saloona_admin_auth") === "1";
-    let pendingFileDataUrl = "";
     let pendingTargetMode = "new";
     let pendingReplaceIndex = -1;
 
@@ -1145,9 +1121,6 @@
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
-
-    const pickFileBtn = document.getElementById("pickFileBtn");
-    const savePhotoBtn = document.getElementById("savePhotoBtn");
     const photoFileInput = document.getElementById("photoFileInput");
 
     function openPicker(mode, index) {
@@ -1157,54 +1130,43 @@
       photoFileInput.click();
     }
 
-    async function savePendingImage() {
-      if (!pendingFileDataUrl) return;
+    async function saveUploadedImage(dataUrl) {
+      if (!dataUrl) return;
 
-      pickFileBtn.disabled = true;
-      savePhotoBtn.disabled = true;
+      const target = pendingTargetMode === "hero" ? "hero" : "gallery";
+      const remoteData = await apiPostAction({
+        action: "upload",
+        target: target,
+        dataUrl: dataUrl
+      });
 
-      try {
-        const target = pendingTargetMode === "hero" ? "hero" : "gallery";
-        const remoteData = await apiPostAction({
-          action: "upload",
-          target: target,
-          dataUrl: pendingFileDataUrl
-        });
+      const normalized = normalizeRemoteData(remoteData);
 
-        let normalized = normalizeRemoteData(remoteData);
-
-        if (pendingTargetMode === "replace" && pendingReplaceIndex >= 0 && normalized.gallery.length > 0) {
-          const uploadedItem = normalized.gallery[0];
-          const rest = normalized.gallery.slice(1);
-          if (pendingReplaceIndex < mediaState.gallery.length) {
-            const updatedGallery = mediaState.gallery.map((g, idx) =>
-              idx === pendingReplaceIndex
-                ? { id: uploadedItem.id, src: uploadedItem.src, layoutClass: g.layoutClass }
-                : g
-            );
-            mediaState = {
-              heroImage: normalized.heroImage,
-              gallery: updatedGallery.concat(rest)
-            };
-          } else {
-            mediaState = normalized;
-          }
+      if (pendingTargetMode === "replace" && pendingReplaceIndex >= 0 && normalized.gallery.length > 0) {
+        const uploadedItem = normalized.gallery[0];
+        const rest = normalized.gallery.slice(1);
+        if (pendingReplaceIndex < mediaState.gallery.length) {
+          const updatedGallery = mediaState.gallery.map((g, idx) =>
+            idx === pendingReplaceIndex
+              ? { id: uploadedItem.id, src: uploadedItem.src, layoutClass: g.layoutClass }
+              : g
+          );
+          mediaState = {
+            heroImage: normalized.heroImage,
+            gallery: updatedGallery.concat(rest)
+          };
         } else {
           mediaState = normalized;
         }
-
-        saveMediaState(mediaState);
-        renderHero();
-        renderGallery();
-        pendingFileDataUrl = "";
-        pendingTargetMode = "new";
-        pendingReplaceIndex = -1;
-      } catch {
-        // Hata oluşursa sessizce geçer
-      } finally {
-        pickFileBtn.disabled = false;
-        savePhotoBtn.disabled = false;
+      } else {
+        mediaState = normalized;
       }
+
+      saveMediaState(mediaState);
+      renderHero();
+      renderGallery();
+      pendingTargetMode = "new";
+      pendingReplaceIndex = -1;
     }
 
     function renderGallery() {
@@ -1346,38 +1308,16 @@
       });
     }
 
-    pickFileBtn.addEventListener("click", () => {
-      openPicker("new", -1);
-    });
-
     photoFileInput.addEventListener("change", async () => {
       const file = photoFileInput.files && photoFileInput.files[0];
       if (!file) return;
 
-      pendingFileDataUrl = "";
-      pickFileBtn.disabled = true;
-      savePhotoBtn.disabled = true;
-
       try {
-        pendingFileDataUrl = await compressImageFile(file, 1200, 0.82);
-        await savePendingImage();
+        const compressed = await compressImageFile(file, 1200, 0.82);
+        await saveUploadedImage(compressed);
       } catch {
-        pendingFileDataUrl = "";
-      } finally {
-        pickFileBtn.disabled = false;
-        savePhotoBtn.disabled = false;
+        // Hata oluşursa sessizce geçer
       }
-    });
-
-    savePhotoBtn.addEventListener("click", async () => {
-      await savePendingImage();
-    });
-
-    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      mediaState = cloneDefaultMedia();
-      saveMediaState(mediaState);
-      renderHero();
-      renderGallery();
     });
 
     const loginModal = document.getElementById("loginModal");
