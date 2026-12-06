@@ -128,6 +128,42 @@
       color: var(--espresso-soft);
     }
 
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 251, 246, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      transition: border-color 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+
+    .header-cta .cta-arrow {
+      font-size: 0.78rem;
+      color: var(--champagne-deep);
+      transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    .header-cta:hover {
+      border-color: var(--champagne-deep);
+      background: rgba(255, 251, 246, 0.96);
+      color: var(--champagne-deep);
+      transform: translateY(-1px);
+    }
+
+    .header-cta:hover .cta-arrow {
+      transform: translate(2px, -2px);
+      color: var(--champagne-deep);
+    }
+
     /* Görsel Kutuları ve Yer Tutucu */
     .frame {
       position: relative;
@@ -543,6 +579,7 @@
       padding: 22px 0;
       border-bottom: 1px solid var(--line);
       font-size: 0.94rem;
+      align-items: center;
     }
 
     .info-row:last-child {
@@ -555,7 +592,6 @@
       text-transform: uppercase;
       color: var(--champagne-deep);
       font-weight: 600;
-      padding-top: 2px;
     }
 
     .info-row dd {
@@ -574,6 +610,39 @@
     .info-row dd a:hover {
       color: var(--champagne-deep);
       border-bottom-color: var(--champagne-deep);
+    }
+
+    .info-row dd a.booking-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 251, 246, 0.9);
+      border: 1px solid var(--line-strong);
+      color: var(--espresso);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.35s var(--ease);
+    }
+
+    .info-row dd a.booking-pill .arrow {
+      color: var(--champagne-deep);
+      transition: transform 0.35s var(--ease);
+    }
+
+    .info-row dd a.booking-pill:hover {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--bg);
+      transform: translateY(-1px);
+    }
+
+    .info-row dd a.booking-pill:hover .arrow {
+      color: var(--blush);
+      transform: translate(2px, -2px);
     }
 
     /* Footer */
@@ -720,6 +789,12 @@
         padding: 16px 20px;
       }
 
+      .header-cta {
+        padding: 7px 13px;
+        font-size: 0.62rem;
+        letter-spacing: 0.13em;
+      }
+
       footer {
         flex-direction: column;
         align-items: flex-start;
@@ -736,7 +811,7 @@
 
       .info-row {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 8px;
       }
     }
   </style>
@@ -751,6 +826,11 @@
       </a>
       <span class="brand-sub">Bayan Kuaförü&amp;Güzellik Salonu</span>
     </div>
+
+    <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="header-cta">
+      <span>Randevu Al</span>
+      <span class="cta-arrow">↗</span>
+    </a>
   </header>
 
   <section class="hero">
@@ -838,6 +918,15 @@
     </div>
 
     <dl class="info-panel">
+      <div class="info-row">
+        <dt>Randevu Al</dt>
+        <dd>
+          <a href="https://randevu.saloona.com.tr/" target="_blank" rel="noopener noreferrer" class="booking-pill">
+            <span>Randevu oluşturmak için tıklayın</span>
+            <span class="arrow">↗</span>
+          </a>
+        </dd>
+      </div>
       <div class="info-row">
         <dt>Telefon</dt>
         <dd id="phoneText"></dd>
